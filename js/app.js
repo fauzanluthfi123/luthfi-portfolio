@@ -1,5 +1,5 @@
 /**
- * app.js — Luthfi Fauzan Portfolio
+ * app.js - Luthfi Fauzan Portfolio
  * Pure Vanilla JavaScript · No frameworks · No imports
  * ============================================================
  * Sections:
@@ -24,7 +24,7 @@
    ============================================================ */
 
 /**
- * debounce — delays callback execution until after `wait` ms of inactivity.
+ * debounce - delays callback execution until after `wait` ms of inactivity.
  * @param {Function} fn   The function to debounce.
  * @param {number}   wait Milliseconds to wait.
  * @returns {Function}
@@ -38,7 +38,7 @@ function debounce(fn, wait = 150) {
 }
 
 /**
- * slugify — converts a title string into a URL-friendly slug.
+ * slugify - converts a title string into a URL-friendly slug.
  * @param {string} text
  * @returns {string}
  */
@@ -47,12 +47,12 @@ function slugify(text) {
     .toLowerCase()
     .trim()
     .replace(/[^\w\s-]/g, '')   // remove non-word chars except hyphens
-    .replace(/[\s_]+/g, '-')    // spaces/underscores → hyphens
+    .replace(/[\s_]+/g, '-')    // spaces and _ to hyphens
     .replace(/--+/g, '-');      // collapse multiple hyphens
 }
 
 /**
- * formatYear — returns a tidy display string for a year value.
+ * formatYear - returns a tidy display string for a year value.
  * Handles plain numbers, strings, and "YYYY–YYYY" ranges.
  * @param {string|number} year
  * @returns {string}
@@ -66,7 +66,7 @@ function formatYear(year) {
 }
 
 /**
- * copyEmail — copies the contact email to the clipboard and shows a tooltip.
+ * copyEmail - copies the contact email to the clipboard and shows a tooltip.
  * Bound to the #contact-email click handler.
  */
 function copyEmail() {
@@ -110,7 +110,7 @@ function copyEmail() {
 window.copyEmail = copyEmail;
 
 /**
- * copyDiscord — copies the Discord tag to clipboard and displays feedback.
+ * copyDiscord - copies the Discord tag to clipboard and displays feedback.
  * Bound to the #discord-copy-btn click handler.
  */
 function copyDiscord() {
@@ -162,7 +162,7 @@ window.copyDiscord = copyDiscord;
    ============================================================ */
 
 /**
- * loadData — fetches profile.json and works.json simultaneously.
+ * loadData - fetches profile.json and works.json simultaneously.
  * Falls back to window.PROFILE_DATA / window.WORKS_DATA globals
  * when the fetch fails (e.g., file:// protocol restrictions).
  * @returns {Promise<{profile: Object, works: Array}>}
@@ -222,7 +222,7 @@ async function loadData() {
    ============================================================ */
 
 /**
- * initNavigation — wires up all nav behaviours:
+ * initNavigation - wires up all nav behaviours:
  *  - Smooth scroll on anchor clicks
  *  - Active link highlighting via IntersectionObserver
  *  - Hamburger menu toggle (mobile)
@@ -294,64 +294,14 @@ function initNavigation() {
    ============================================================ */
 
 /**
- * initTypewriter — animates the hero subtitle/headline with a typewriter effect.
- * Cycles through an array of phrases, typing then deleting each in turn.
+ * initTypewriter - intentionally a no-op in V5 so #hero-headline remains fixed.
  */
 function initTypewriter() {
-  const el = document.getElementById('typewriter-text') || document.getElementById('hero-headline');
-  if (!el) return;
-
-  const phrases = [
-    'Operations & Process Automation Specialist',
-    'AI Engineer in Training',
-    'Mathematical Logician',
-    'Classical Pianist',
-    'Speculative Fiction Author',
-    'Fine Art Realist',
-    'Chess Champion · Caro-Kann Devotee',
-    'Polymath in Progress',
-  ];
-
-  let phraseIdx  = 0;
-  let charIdx    = 0;
-  let isDeleting = false;
-  const typingSpeed   = 55;   // ms per character while typing
-  const deletingSpeed = 28;   // ms per character while deleting
-  const pauseAfter    = 1800; // ms pause when phrase is complete
-
-  function tick() {
-    const currentPhrase = phrases[phraseIdx];
-
-    if (isDeleting) {
-      charIdx--;
-    } else {
-      charIdx++;
-    }
-
-    el.textContent = currentPhrase.substring(0, charIdx);
-
-    let delay = isDeleting ? deletingSpeed : typingSpeed;
-
-    if (!isDeleting && charIdx === currentPhrase.length) {
-      // Finished typing → pause then start deleting
-      delay = pauseAfter;
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      // Finished deleting → move to next phrase
-      isDeleting = false;
-      phraseIdx  = (phraseIdx + 1) % phrases.length;
-      delay      = 350;
-    }
-
-    setTimeout(tick, delay);
-  }
-
-  // Slight initial delay so the page has settled
-  setTimeout(tick, 800);
+  return;
 }
 
 /**
- * initStatsCounter — animates stat numbers counting up when the stats
+ * initStatsCounter - animates stat numbers counting up when the stats
  * section enters the viewport.
  */
 function initStatsCounter() {
@@ -359,7 +309,7 @@ function initStatsCounter() {
   if (!statNumbers.length) return;
 
   /**
-   * animateCount — counts an element from 0 to its data-target value.
+   * animateCount - counts an element from 0 to its data-target value.
    * @param {HTMLElement} el
    */
   function animateCount(el) {
@@ -401,11 +351,11 @@ function initStatsCounter() {
 
 /* ── Etched champagne-gold (#C5A059) monoline SVG library ──────────────────
    Replaces every OS colour emoji. Markup is trusted, static and inserted
-   un-escaped; all dynamic text elsewhere still goes through escHtml(). */
+   un-escaped; all runtime text elsewhere still goes through escHtml(). */
 const GOLD_ETCH = '#C5A059';
 
 /**
- * monoSvg — wraps an inner path string in the shared etched-gold monoline shell.
+ * monoSvg - wraps an inner path string in the shared etched-gold monoline shell.
  * @param {string} inner        SVG child markup (24×24 viewBox coordinates).
  * @param {number} size         Rendered width/height in px.
  * @param {number} strokeWidth  Monoline weight.
@@ -468,25 +418,30 @@ const STATUS_LABELS = {
 };
 
 /* ── Standby links, action buttons & atelier ledger (TASK-RM-05/06/07/08) ─────────
-   Standby links never navigate: they raise the luxury toast so no placeholder ever 404s. */
-const STANDBY_LINKS = {};
+   Standby links never navigate: they raise the toast so no placeholder ever 404s. */
+const STANDBY_LINKS = {
+  '#travel-site-soon': {
+    label: 'Travel Website · Soon ↗',
+    toast: "My travel writing website (Elektra's Travel Journey) is on its way to launch. Live link coming soon."
+  }
+};
 
 /** Link keys surfaced as direct actions on the work card footer (in display order). */
-const CARD_LINK_KEYS = ['hermit', 'wattpad', 'substack', 'zenodo', 'blogspot', 'youtube', 'salon', 'live', 'charters', 'github', 'cara', 'atelier'];
+const CARD_LINK_KEYS = ['discord', 'travelSite', 'hermit', 'wattpad', 'substack', 'zenodo', 'blogspot', 'youtube', 'salon', 'live', 'charters', 'github', 'cara', 'atelier'];
 
 /** The 5 donated 2023 works recorded in the Exhibited & Donated Provenance Ledger. */
 const ATELIER_2023_LEDGER = [
-  { title: 'Pewdiepie — Realistic Portrait',  medium: 'Graphite Pencil',               year: 2023 },
-  { title: "Cat's Face — Animal Realism",     medium: 'Graphite Pencil',               year: 2023 },
+  { title: 'Pewdiepie: Realistic Portrait',   medium: 'Graphite Pencil',               year: 2023 },
+  { title: "Cat's Face: Animal Realism",      medium: 'Graphite Pencil',               year: 2023 },
   { title: '3D Squid Umbrella Design',        medium: 'Mixed Media · 3D Concept',      year: 2023 },
   { title: 'Town Landscape',                  medium: 'Pencil',                        year: 2023 },
   { title: 'Nature with Dual Eyes',           medium: 'Canvas · Surrealist Concept',   year: 2023 },
 ];
 
 /**
- * linkActionHtml — one consistent action control for card footers and modal link rows.
- * @param {string} key      links.* key (hermit, wattpad, blogspot, youtube, salon, github …)
- * @param {string} url      target URL, or a "#…" standby / in-page anchor
+ * linkActionHtml - one consistent action control for card footers and modal link rows.
+ * @param {string} key      links.* key (discord, travelSite, hermit, wattpad, blogspot, youtube, salon, github ...)
+ * @param {string} url      target URL, or a "#..." standby / in-page anchor
  * @param {'card'|'modal'} ctx
  * @returns {string}
  */
@@ -495,7 +450,7 @@ function linkActionHtml(key, url, ctx) {
   const k    = String(key).toLowerCase();
   const base = ctx === 'card' ? 'btn-card-action' : 'modal-link-btn';
   const kind = ctx === 'card'
-    ? (k === 'live' ? 'btn-live' : (k === 'wattpad' ? 'btn-wattpad' : (k === 'blogspot' || k === 'hermit' || k === 'youtube' || k === 'salon' || k === 'substack' || k === 'zenodo' || k === 'cara' || k === 'atelier') ? 'btn-live' : 'btn-repo'))
+    ? (k === 'live' ? 'btn-live' : (k === 'wattpad' ? 'btn-wattpad' : (k === 'discord' || k === 'travelsite' || k === 'blogspot' || k === 'hermit' || k === 'youtube' || k === 'salon' || k === 'substack' || k === 'zenodo' || k === 'cara' || k === 'atelier') ? 'btn-live' : 'btn-repo'))
     : '';
   const standby = STANDBY_LINKS[url];
   if (standby) {
@@ -511,7 +466,7 @@ function linkActionHtml(key, url, ctx) {
 }
 
 /**
- * scrollToTarget — smoothly scrolls to an in-page anchor, folding any open modal first.
+ * scrollToTarget - smoothly scrolls to an in-page anchor, folding any open modal first.
  * @param {string} target  CSS selector such as "#piano"
  */
 function scrollToTarget(target) {
@@ -528,7 +483,7 @@ function scrollToTarget(target) {
 }
 
 /**
- * wireActionButtons — attaches standby-toast, in-page scroll, link-isolation and
+ * wireActionButtons - attaches standby-toast, in-page scroll, link-isolation and
  * atelier quick-switch behaviour to freshly injected markup.
  * @param {HTMLElement} root
  */
@@ -567,7 +522,7 @@ function wireActionButtons(root) {
 }
 
 /**
- * selectAtelierPlate — swaps the full-size plate shown in .modal-image-area (Fine Art modal).
+ * selectAtelierPlate - swaps the full-size plate shown in .modal-image-area (Fine Art modal).
  * @param {HTMLElement} btn  a .atelier-plate-btn carrying data-plate-* attributes
  */
 function selectAtelierPlate(btn) {
@@ -591,7 +546,7 @@ function selectAtelierPlate(btn) {
 }
 
 /**
- * typesetModalMath — renders KaTeX ($…$ inline, $$…$$ display) inside freshly injected modal markup.
+ * typesetModalMath - renders KaTeX ($…$ inline, $$…$$ display) inside freshly injected modal markup.
  * KaTeX is loaded with `defer`, so retry briefly if it has not finished loading yet.
  * @param {HTMLElement} root
  */
@@ -614,7 +569,7 @@ function typesetModalMath(root) {
 }
 
 /**
- * collectAtelierPlates — every photographed plate across the Fine Art cards, tagged with its card id.
+ * collectAtelierPlates - every photographed plate across the Fine Art cards, tagged with its card id.
  * @returns {Array<Object>}
  */
 function collectAtelierPlates() {
@@ -629,7 +584,7 @@ function collectAtelierPlates() {
 }
 
 /**
- * buildAtelierLedgerHtml — click-to-inspect plate strip (all photographed plates) + the
+ * buildAtelierLedgerHtml - click-to-inspect plate strip (all photographed plates) + the
  * 2023 Exhibited & Donated Provenance Ledger (5 donated works).
  * @param {Object} current  The art card currently open in the modal.
  * @returns {string}
@@ -683,7 +638,7 @@ function buildAtelierLedgerHtml(current) {
 }
 
 /**
- * buildReadingRoomHtml — Built-In Serif Reading Room (executive dossier + opening prose excerpt).
+ * buildReadingRoomHtml - Built-In Serif Reading Room (executive dossier + opening prose excerpt).
  * @param {Object} room  work.reading_room
  * @returns {string}
  */
@@ -716,7 +671,7 @@ function buildReadingRoomHtml(room) {
 }
 
 /**
- * buildWorkCard — creates a DOM element for a single work entry.
+ * buildWorkCard - creates a DOM element for a single work entry.
  * @param {Object} work  A works.json entry.
  * @returns {HTMLElement}
  */
@@ -735,7 +690,7 @@ function buildWorkCard(work) {
     ? work.tags.map(t => `<span class="card-tag">${escHtml(t)}</span>`).join('')
     : '';
 
-  // Subtitle line: composer / genre / field / medium — use whatever is present
+  // Subtitle line: composer / genre / field / medium - use whatever is present
   const subtitle = work.composer || work.genre || work.field || work.medium
     || work.subtitle || '';
 
@@ -746,7 +701,7 @@ function buildWorkCard(work) {
       : (work.image ? [{ title: work.title, image: work.image }] : []);
     const shown = allPlates.slice(0, 3);
     if (shown.length) {
-      artThumbnail = `<div class="card-art-preview card-art-mosaic mosaic-${shown.length}" role="img" aria-label="${escHtml(work.title || '')} — ${allPlates.length} plates">`
+      artThumbnail = `<div class="card-art-preview card-art-mosaic mosaic-${shown.length}" role="img" aria-label="${escHtml(work.title || '')} - ${allPlates.length} plates">`
         + shown.map(p => `<img src="${escHtml(encodeURI(p.image))}" alt="" loading="lazy" />`).join('')
         + '</div>';
     }
@@ -788,7 +743,7 @@ function buildWorkCard(work) {
 }
 
 /**
- * renderWorksGrid — populates #works-grid with cards built from works data.
+ * renderWorksGrid - populates #works-grid with cards built from works data.
  * @param {Array} works
  */
 function renderWorksGrid(works) {
@@ -796,19 +751,217 @@ function renderWorksGrid(works) {
   if (!grid) return;
 
   grid.innerHTML = '';
-  // Classical audio tracks live in #piano (The Acoustic Lounge) — never duplicated as grid cards
+  // Classical audio tracks live in #piano (The Acoustic Lounge) - never duplicated as grid cards
   works.filter(w => !w.salonOnly).forEach(work => {
     grid.appendChild(buildWorkCard(work));
   });
 }
 
 /* ============================================================
-   6. WORKS FILTER SYSTEM
+   6. WORKS FILTER & CAROUSEL CONTROLLER
    ============================================================ */
 
+let _worksActiveFilter = 'all';
+let _worksPage = 0;
+let _worksGridMode = false;
+
+function getWorksPerPage() {
+  if (window.innerWidth >= 1024) return 3;
+  if (window.innerWidth >= 640) return 2;
+  return 1;
+}
+
+function cardMatchesWorksFilter(card, filter) {
+  const cardType = card.dataset.type;
+  return filter === 'all' ||
+    cardType === filter ||
+    (filter === 'novel' && (cardType === 'writing' || cardType === 'novel'));
+}
+
+function renderWorksCarouselView() {
+  const grid = document.getElementById('works-grid') || document.querySelector('.works-grid');
+  const shell = document.getElementById('works-carousel-shell');
+  const statusEl = document.getElementById('works-carousel-status');
+  const dotsEl = document.getElementById('works-carousel-dots');
+  const prevBtn = document.getElementById('works-prev-btn');
+  const nextBtn = document.getElementById('works-next-btn');
+  const toggleBtn = document.getElementById('works-view-toggle');
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll('.work-card'));
+  const matching = [];
+
+  grid.classList.toggle('has-active-filter', _worksActiveFilter !== 'all');
+  if (shell) shell.classList.toggle('is-grid-mode', _worksGridMode);
+
+  cards.forEach(card => {
+    card.classList.remove('hidden', 'filter-not-match');
+    if (cardMatchesWorksFilter(card, _worksActiveFilter)) {
+      matching.push(card);
+      card.classList.remove('is-filtered-out');
+      card.classList.toggle('filter-match', _worksActiveFilter !== 'all');
+    } else {
+      card.classList.add('is-filtered-out');
+      card.classList.remove('filter-match', 'is-carousel-hidden');
+      card.style.display = 'none';
+    }
+  });
+
+  const total = matching.length;
+
+  if (_worksGridMode) {
+    matching.forEach(card => {
+      card.classList.remove('is-carousel-hidden');
+      card.style.display = '';
+    });
+    if (statusEl) {
+      statusEl.textContent = total === 0 ? 'Showing 0 of 0' : `Showing 1-${total} of ${total}`;
+    }
+    if (prevBtn) prevBtn.disabled = true;
+    if (nextBtn) nextBtn.disabled = true;
+    if (dotsEl) dotsEl.innerHTML = '';
+    if (toggleBtn) {
+      toggleBtn.textContent = 'Carousel View';
+      toggleBtn.setAttribute('aria-pressed', 'true');
+    }
+    return;
+  }
+
+  const perPage = getWorksPerPage();
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  _worksPage = Math.max(0, Math.min(_worksPage, totalPages - 1));
+
+  const start = _worksPage * perPage;
+  const end = Math.min(start + perPage, total);
+
+  matching.forEach((card, idx) => {
+    const visible = idx >= start && idx < end;
+    card.classList.toggle('is-carousel-hidden', !visible);
+    card.style.display = visible ? '' : 'none';
+  });
+
+  if (statusEl) {
+    statusEl.textContent = total === 0
+      ? 'Showing 0 of 0'
+      : `Showing ${start + 1}-${end} of ${total}`;
+  }
+  if (prevBtn) prevBtn.disabled = _worksPage <= 0;
+  if (nextBtn) nextBtn.disabled = _worksPage >= totalPages - 1;
+
+  if (dotsEl) {
+    if (totalPages <= 1) {
+      dotsEl.innerHTML = '';
+    } else {
+      dotsEl.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+        const isActive = i === _worksPage;
+        return `<button type="button" class="works-dot${isActive ? ' active' : ''}" role="tab" aria-selected="${isActive ? 'true' : 'false'}" aria-label="Page ${i + 1} of ${totalPages}" data-page="${i}"></button>`;
+      }).join('');
+      dotsEl.querySelectorAll('.works-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          _worksPage = Number(dot.dataset.page) || 0;
+          renderWorksCarouselView();
+        });
+      });
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.textContent = 'Show All';
+    toggleBtn.setAttribute('aria-pressed', 'false');
+  }
+}
+
+function initWorksCarousel() {
+  const shell = document.getElementById('works-carousel-shell');
+  const viewport = document.getElementById('works-carousel-viewport');
+  const prevBtn = document.getElementById('works-prev-btn');
+  const nextBtn = document.getElementById('works-next-btn');
+  const toggleBtn = document.getElementById('works-view-toggle');
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (_worksGridMode || _worksPage <= 0) return;
+      _worksPage -= 1;
+      renderWorksCarouselView();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (_worksGridMode) return;
+      _worksPage += 1;
+      renderWorksCarouselView();
+    });
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      _worksGridMode = !_worksGridMode;
+      renderWorksCarouselView();
+    });
+  }
+
+  if (shell) {
+    if (!shell.hasAttribute('tabindex')) shell.setAttribute('tabindex', '0');
+    shell.addEventListener('keydown', e => {
+      if (_worksGridMode) return;
+      if (e.key === 'ArrowLeft') {
+        if (_worksPage > 0) {
+          e.preventDefault();
+          _worksPage -= 1;
+          renderWorksCarouselView();
+        }
+      } else if (e.key === 'ArrowRight') {
+        const grid = document.getElementById('works-grid');
+        const matchingCount = grid
+          ? Array.from(grid.querySelectorAll('.work-card')).filter(c => cardMatchesWorksFilter(c, _worksActiveFilter)).length
+          : 0;
+        const maxPage = Math.max(0, Math.ceil(matchingCount / getWorksPerPage()) - 1);
+        if (_worksPage < maxPage) {
+          e.preventDefault();
+          _worksPage += 1;
+          renderWorksCarouselView();
+        }
+      }
+    });
+  }
+
+  if (viewport) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    viewport.addEventListener('touchstart', e => {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    viewport.addEventListener('touchend', e => {
+      if (_worksGridMode || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      if (dx < 0) {
+        _worksPage += 1;
+        renderWorksCarouselView();
+      } else if (dx > 0 && _worksPage > 0) {
+        _worksPage -= 1;
+        renderWorksCarouselView();
+      }
+    }, { passive: true });
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      renderWorksCarouselView();
+    }, 140);
+  });
+
+  renderWorksCarouselView();
+}
+
 /**
- * initWorksFilter — wires up the filter buttons above the works grid.
- * Filters cards by their data-type attribute with a fade transition.
+ * initWorksFilter - wires up the filter buttons above the works grid.
  */
 function updateFilterPillIndicator(activeBtn) {
   const indicator = document.getElementById('filter-pill-indicator');
@@ -837,7 +990,6 @@ function initWorksFilter() {
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      // Update active button state
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       updateFilterPillIndicator(btn);
@@ -849,38 +1001,13 @@ function initWorksFilter() {
 }
 
 /**
- * applyWorksFilter — Phase 6 Recessed Parchment Plane:
- * Unselected cards remain visible & 100% readable in a recessed spatial plane (0.65 opacity, softened border),
- * while selected cards illuminate at 1.0 opacity with a gilded border & elevation halo.
+ * applyWorksFilter - filters cards cleanly, resets carousel to page 0, and recalculates pages.
  * @param {string} filter  'all' or a specific type string.
  */
 function applyWorksFilter(filter) {
-  const grid = document.getElementById('works-grid') || document.querySelector('.works-grid');
-  const cards = document.querySelectorAll('#works-grid .work-card');
-
-  if (grid) {
-    grid.classList.toggle('has-active-filter', filter !== 'all');
-  }
-
-  cards.forEach(card => {
-    card.style.display = '';
-    card.classList.remove('hidden');
-
-    const cardType = card.dataset.type;
-    const matches = filter === 'all' ||
-      cardType === filter ||
-      (filter === 'novel' && (cardType === 'writing' || cardType === 'novel'));
-
-    if (filter === 'all') {
-      card.classList.remove('filter-match', 'filter-not-match');
-    } else if (matches) {
-      card.classList.add('filter-match');
-      card.classList.remove('filter-not-match');
-    } else {
-      card.classList.remove('filter-match');
-      card.classList.add('filter-not-match');
-    }
-  });
+  _worksActiveFilter = filter || 'all';
+  _worksPage = 0;
+  renderWorksCarouselView();
 }
 
 /* ============================================================
@@ -891,7 +1018,7 @@ function applyWorksFilter(filter) {
 let _modalWork = null;
 
 /**
- * openModal — populates and reveals the detail modal for a work entry.
+ * openModal - populates and reveals the detail modal for a work entry.
  * @param {Object} work  A works.json entry.
  */
 function openModal(work) {
@@ -919,7 +1046,7 @@ function openModal(work) {
 }
 
 /**
- * switchModalWork — swaps the open modal to another work in place (Fine Art atelier quick-switch).
+ * switchModalWork - swaps the open modal to another work in place (Fine Art atelier quick-switch).
  * @param {string} id  works.json id
  */
 function switchModalWork(id) {
@@ -936,7 +1063,7 @@ function switchModalWork(id) {
 }
 
 /**
- * closeModal — folds the Clerestory Glass Plate modal back and restores body scroll.
+ * closeModal - folds the Clerestory Glass Plate modal back and restores body scroll.
  */
 function closeModal() {
   const overlay = document.getElementById('modal-overlay');
@@ -956,7 +1083,7 @@ function closeModal() {
 let _modalCloseTimer = null;
 
 /**
- * findModalOriginCard — locates the visible [data-id] card that opened the modal.
+ * findModalOriginCard - locates the visible [data-id] card that opened the modal.
  * @param {Object|null} work
  * @returns {HTMLElement|null}
  */
@@ -974,7 +1101,7 @@ function findModalOriginCard(work) {
 }
 
 /**
- * setModalOriginVector — stores --origin-dx / --origin-dy / --origin-scale on #modal-panel.
+ * setModalOriginVector - stores --origin-dx / --origin-dy / --origin-scale on #modal-panel.
  * The vector runs from the panel's centre to the originating card's centre, so the
  * closing Clerestory Glass Plate physically folds back into that card.
  * @param {Object|null} work
@@ -1008,7 +1135,7 @@ function setModalOriginVector(work, measurePanel) {
 }
 
 /**
- * buildModalHTML — generates the inner HTML for the modal content area.
+ * buildModalHTML - generates the inner HTML for the modal content area.
  * Adapts to work type for art, music, research, and novel specifics.
  * @param {Object} work
  * @returns {string}
@@ -1064,14 +1191,14 @@ function buildModalHTML(work) {
           <div class="player-track-bar">
             <div class="player-track-progress" id="modal-track-progress"></div>
           </div>
-          <span class="player-label">Audio preview — add file to <code>assets/audio/${escHtml(work.id || '')}.mp3</code></span>
+          <span class="player-label">Audio preview - add file to <code>assets/audio/${escHtml(work.id || '')}.mp3</code></span>
         </div>
       </div>`;
   }
 
   if (work.type === 'research') {
     const abstract = work.abstract || work.description || work.synopsis || '';
-    // Research abstracts and built-in scholarly readers only — no local manuscript is ever linked.
+    // Research abstracts and built-in scholarly readers only - no local manuscript is ever linked.
     typeSpecificHtml = `
       ${abstract ? `<div class="modal-abstract"><h4 class="modal-section-label">Abstract</h4><p>${escHtml(abstract)}</p></div>` : ''}
       ${work.reading_room ? buildReadingRoomHtml(work.reading_room) : ''}`;
@@ -1128,26 +1255,28 @@ function buildModalHTML(work) {
 }
 
 /**
- * formatLinkLabel — humanises a camelCase or snake_case link key.
+ * formatLinkLabel - humanises a camelCase or snake_case link key.
  * e.g. "liveDemo" → "Live Demo", "github_repo" → "Github Repo"
  * @param {string} key
  * @returns {string}
  */
 function formatLinkLabel(key) {
   const k = key.toLowerCase();
-  if (k === 'wattpad')  return 'Wattpad Catalog ↗';
-  if (k === 'hermit')   return 'Read on Hermit ↗';
-  if (k === 'magnolia') return "Magnolia's on Wattpad ↗";
-  if (k === 'youtube')  return 'Watch on YouTube ↗';
-  if (k === 'salon')    return 'Enter Acoustic Lounge ↘';
-  if (k === 'blogspot') return 'Read on Blogger ↗';
-  if (k === 'substack') return 'Read on Substack ↗';
-  if (k === 'zenodo')   return 'Open on Zenodo ↗';
-  if (k === 'cara')     return 'View Post on Cara ↗';
-  if (k === 'atelier')  return 'Cara Atelier ↗';
-  if (k === 'live')     return 'Live Site ↗';
-  if (k === 'github')   return 'Repository ↗';
-  if (k === 'charters') return 'Penal Matrix ↗';
+  if (k === 'discord')    return 'Join Discord Server ↗';
+  if (k === 'travelsite') return 'Travel Website · Soon ↗';
+  if (k === 'wattpad')    return 'Wattpad Catalog ↗';
+  if (k === 'hermit')     return 'Read on Hermit ↗';
+  if (k === 'magnolia')   return "Magnolia's on Wattpad ↗";
+  if (k === 'youtube')    return 'Watch on YouTube ↗';
+  if (k === 'salon')      return 'Enter Acoustic Lounge ↘';
+  if (k === 'blogspot')   return 'Read on Blogger ↗';
+  if (k === 'substack')   return 'Read on Substack ↗';
+  if (k === 'zenodo')     return 'Open on Zenodo ↗';
+  if (k === 'cara')       return 'View Post on Cara ↗';
+  if (k === 'atelier')    return 'Cara Atelier ↗';
+  if (k === 'live')       return 'Live Site ↗';
+  if (k === 'github')     return 'Repository ↗';
+  if (k === 'charters')   return 'Rulebook PDF ↗';
   return key
     .replace(/[_-]/g, ' ')
     .replace(/([a-z])([A-Z])/g, '$1 $2')
@@ -1155,8 +1284,8 @@ function formatLinkLabel(key) {
 }
 
 /**
- * toggleMiniPlayer — plays/pauses the in-modal audio player UI.
- * No real audio — purely visual state machine.
+ * toggleMiniPlayer - plays/pauses the in-modal audio player UI.
+ * No real audio - purely visual state machine.
  * @param {HTMLButtonElement} btn
  */
 function toggleMiniPlayer(btn) {
@@ -1176,7 +1305,7 @@ function toggleMiniPlayer(btn) {
 window.toggleMiniPlayer = toggleMiniPlayer;
 
 /**
- * initModal — attaches close listeners to overlay, X button, and Escape key.
+ * initModal - attaches close listeners to overlay, X button, and Escape key.
  */
 function initModal() {
   const overlay  = document.getElementById('modal-overlay');
@@ -1201,7 +1330,7 @@ function initModal() {
    ============================================================ */
 
 /**
- * renderProfile — populates all profile-driven DOM regions from profile.json.
+ * renderProfile - populates all profile-driven DOM regions from profile.json.
  * @param {Object} profile
  */
 function renderProfile(profile) {
@@ -1215,7 +1344,7 @@ function renderProfile(profile) {
   const aboutTagsEl = document.querySelector('.about-tags');
   if (aboutTagsEl) {
     const highlights = [
-      'Mathematician', 'Novelist', 'Classical Pianist', 'Fine Artist', 'Interdisciplinary Researcher', 'Process Automator'
+      'Operations & Admin', 'Python & Data Tools', 'Math & Physics', 'Classical Piano', 'Graphite & Acrylic Art', 'Short Fiction & Journaling'
     ];
     aboutTagsEl.innerHTML = highlights.map(t => `<span class="work-tag" style="padding: 4px 12px; font-size: 0.8rem;">${escHtml(t)}</span>`).join('');
   }
@@ -1247,7 +1376,7 @@ function renderProfile(profile) {
 const LANG_HTML_TAGS = { EN: 'en', ID: 'id', SU: 'su', JA: 'ja', AR: 'ar', ZH: 'zh-Hans' };
 
 /**
- * langWatermarkAttrs — lang / dir attributes for a language watermark span.
+ * langWatermarkAttrs - lang / dir attributes for a language watermark span.
  * @param {string} code  ISO-ish language code (EN, ID, SU, JA, AR, ZH).
  * @returns {string}
  */
@@ -1258,7 +1387,7 @@ function langWatermarkAttrs(code) {
 }
 
 /**
- * renderLanguages — renders language cards into #languages-grid.
+ * renderLanguages - renders language cards into #languages-grid.
  * Displays subtle national flags and proficiency levels.
  * @param {Array} languages
  */
@@ -1292,7 +1421,7 @@ function renderLanguages(languages) {
 }
 
 /**
- * renderCertificates — renders certificate cards into #certificates-grid.
+ * renderCertificates - renders certificate cards into #certificates-grid.
  * @param {Array} certs
  */
 const PUBLISHED_CERT_FILES = new Set([
@@ -1303,19 +1432,20 @@ const PUBLISHED_CERT_FILES = new Set([
   'assets/certificates/Dibimbing Finance - Investment Banking Certificate Luthfi Fauzan.pdf',
   'assets/certificates/Fundamentals of digital marketing _ Google Certificate Luthfi Fauzan.pdf',
   'assets/certificates/AAJI Certificate Luthfi Fauzan.pdf',
+  'assets/certificates/Amazing Mandarin Conversation Certificate Luthfi Fauzan.pdf',
   'assets/certificates/Chess Certificate Luthfi Fauzan.pdf',
 ]);
-const CERT_STANDBY_MSG = 'Verified Credential — Official PDF Scan Uploading Soon';
+const CERT_STANDBY_MSG = 'Verified Credential: Official PDF Scan Uploading Soon';
 
 function renderCertificates(certs) {
   const grid = document.getElementById('certificates-grid');
   if (!grid) return;
 
-  grid.innerHTML = certs.map(cert => {
+  grid.innerHTML = certs.map((cert, idx) => {
     const published = cert.file && PUBLISHED_CERT_FILES.has(cert.file);
     let action = '';
     if (cert.url) {
-      // External verification (e.g. EF SET) — opens the issuer's own page
+      // External verification (e.g. EF SET): opens the issuer's own page
       action = `<a href="${escHtml(cert.url)}" target="_blank" rel="noopener noreferrer" class="cert-link" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-primary); text-decoration:none;" title="Verify credential online">View Credential ↗</a>`;
     } else if (published) {
       action = `<a href="${escHtml(encodeURI(cert.file))}" target="_blank" rel="noopener noreferrer" class="cert-link" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-primary); text-decoration:none;" title="View credential">View Credential ↗</a>`;
@@ -1325,6 +1455,7 @@ function renderCertificates(certs) {
     }
     return `
     <div class="cert-card reveal">
+      <span class="cert-index">${String(idx + 1).padStart(2, '0')}</span>
       <div class="cert-header">
         <span class="cert-title">${escHtml(cert.title || '')}</span>
         <span class="cert-verified" title="Verified">✓</span>
@@ -1341,7 +1472,7 @@ function renderCertificates(certs) {
 }
 
 /**
- * renderSkills — renders skill groups into #skills-section.
+ * renderSkills - renders skill groups into #skills-section.
  * profile.skills is an object: { "Category Name": ["skill1", …], … }
  * @param {Object} skills
  */
@@ -1364,7 +1495,7 @@ function renderSkills(skills) {
 }
 
 /**
- * renderExperience — renders timeline items into #experience-timeline.
+ * renderExperience - renders timeline items into #experience-timeline.
  * @param {Array} jobs
  */
 function renderExperience(jobs) {
@@ -1395,7 +1526,7 @@ function renderExperience(jobs) {
 }
 
 /**
- * renderEducation — renders education entries into #education-list.
+ * renderEducation - renders education entries into #education-list.
  * @param {Array} education
  */
 function renderEducation(education) {
@@ -1444,7 +1575,7 @@ const HONOR_PATHS = {
 };
 
 /**
- * getHonorMonolineSvg — returns a bespoke etched #C5A059 monoline crest for an honor.
+ * getHonorMonolineSvg - returns a bespoke etched #C5A059 monoline crest for an honor.
  * Any legacy emoji stored in profile.json is ignored; only a known crest key,
  * or the category / title, selects the motif.
  * @param {string} category
@@ -1470,7 +1601,7 @@ function getHonorMonolineSvg(category, title, iconKey) {
 }
 
 /**
- * renderHonors — renders curated achievements into #honors-list with bespoke
+ * renderHonors - renders curated achievements into #honors-list with bespoke
  * etched #C5A059 monoline SVG crests:
  *   Knight → Chess · Astrolabe → Astronomy · Euler triangle → Mathematics
  *   Scales → Debate / Theology · Atom → Natural Sciences · Lyre → Classical Piano
@@ -1538,7 +1669,7 @@ const SOCIAL_LABELS = {
 };
 
 /**
- * renderSocials — renders social link icons into the given selector.
+ * renderSocials - renders social link icons into the given selector.
  * @param {Array}   socials   Array of { platform, url } objects.
  * @param {string}  selector  CSS selector for the container element.
  * @param {boolean} iconsOnly If true, renders icon-only links (for footer).
@@ -1570,7 +1701,7 @@ function renderSocials(socials, selector, iconsOnly = false) {
    ============================================================ */
 
 /**
- * initScrollAnimations — sets up IntersectionObserver on all .reveal elements.
+ * initScrollAnimations - sets up IntersectionObserver on all .reveal elements.
  * When 15 % of an element enters the viewport, .visible is added.
  * Grid children get a staggered --delay CSS variable.
  */
@@ -1660,7 +1791,7 @@ let _urtextCtx       = null;
 let _urtextPhase     = 0;
 
 /**
- * fadeAudioElement — smoothly ramps an HTMLAudioElement's volume with a raised-cosine curve
+ * fadeAudioElement - smoothly ramps an HTMLAudioElement's volume with a raised-cosine curve
  * so play, pause, and track transitions never click or jump abruptly (works on file:// and https://).
  * @param {HTMLAudioElement} audio
  * @param {number} toVol     Target volume (0..1)
@@ -1715,7 +1846,7 @@ const _scrub = {
 };
 
 /**
- * renderPianoGrid — populates #salon-tracklist and initialises the Concert Salon.
+ * renderPianoGrid - populates #salon-tracklist and initialises the Concert Salon.
  * @param {Array} works
  */
 function renderPianoGrid(works) {
@@ -1777,7 +1908,7 @@ function renderPianoGrid(works) {
 }
 
 /**
- * selectSalonPiece — selects and loads a piece into the Active Recital Stage.
+ * selectSalonPiece - selects and loads a piece into the Active Recital Stage.
  * @param {number} idx
  */
 function selectSalonPiece(idx) {
@@ -1811,7 +1942,7 @@ function selectSalonPiece(idx) {
 window.selectSalonPiece = selectSalonPiece;
 
 /**
- * triggerPageTurn — Phase 8 archival vellum score page-turn transition.
+ * triggerPageTurn - Phase 8 archival vellum score page-turn transition.
  */
 function triggerPageTurn(callback) {
   const plate = document.querySelector('.salon-stage, .salon-stage-plate');
@@ -1828,7 +1959,7 @@ function triggerPageTurn(callback) {
 window.triggerPageTurn = triggerPageTurn;
 
 /**
- * parseDurationSec — parses "MM:SS" string to total seconds.
+ * parseDurationSec - parses "MM:SS" string to total seconds.
  */
 function parseDurationSec(str) {
   if (!str) return 300;
@@ -1838,7 +1969,7 @@ function parseDurationSec(str) {
 }
 
 /**
- * formatTimeSec — formats seconds to "M:SS".
+ * formatTimeSec - formats seconds to "M:SS".
  */
 function formatTimeSec(sec) {
   const m = Math.floor(sec / 60);
@@ -1847,7 +1978,7 @@ function formatTimeSec(sec) {
 }
 
 /**
- * updateSalonStage — populates the Right Pane (Active Recital Stage Plate).
+ * updateSalonStage - populates the Right Pane (Active Recital Stage Plate).
  */
 function updateSalonStage(idx) {
   const work = _salonMusicWorks[idx];
@@ -1896,21 +2027,21 @@ function updateSalonStage(idx) {
   _scrub.target = _scrub.thumb = _scrub.fill = 0; _scrub.thumbV = _scrub.fillV = 0;
 
   _salonDurationSec = parseDurationSec(work.duration);
-  if (timeTotal) timeTotal.textContent = isRep ? '—:—' : (work.duration || formatTimeSec(_salonDurationSec));
+  if (timeTotal) timeTotal.textContent = isRep ? '--:--' : (work.duration || formatTimeSec(_salonDurationSec));
   if (fill) fill.style.width = '0%';
   if (thumb) thumb.style.left = '0%';
   if (timeCur) timeCur.textContent = '0:00';
 }
 
 /**
- * initSalonControls — wires up play/pause button and scrub bar.
+ * initSalonControls - wires up play/pause button and scrub bar.
  */
 function initSalonControls() {
   const playBtn = document.getElementById('stage-play-btn');
   if (playBtn) {
     playBtn.onclick = () => {
       if (_salonActiveIdx >= _salonPlayableCount) {
-        showTheaterToast('In Active Solo Repertoire — Studio Recording Coming Soon');
+        showTheaterToast('In Active Solo Repertoire · Studio Recording Coming Soon');
         return;
       }
       if (_salonIsPlaying) {
@@ -2002,7 +2133,7 @@ function initSalonControls() {
 }
 
 /**
- * scrubStart — (re)starts the elastic spring loop that drives the gilded needle & trail.
+ * scrubStart - (re)starts the elastic spring loop that drives the gilded needle & trail.
  * @param {HTMLElement} bar
  * @param {boolean} instant  true under prefers-reduced-motion: snap, no spring.
  */
@@ -2047,7 +2178,7 @@ function scrubStart(bar, instant) {
   _scrub.raf = requestAnimationFrame(tick);
 }
 
-/** scrubRender — paints needle, trail, clock and the live Urtext canvas for the current spring state. */
+/** scrubRender - paints needle, trail, clock and the live Urtext canvas for the current spring state. */
 function scrubRender(bar) {
   const fill    = document.getElementById('stage-scrub-fill');
   const thumb   = document.getElementById('stage-scrub-thumb');
@@ -2068,7 +2199,7 @@ function scrubRender(bar) {
   drawUrtextFrame(_urtextPhase);   // real-time Urtext feedback
 }
 
-/** scrubFinish — lands the playhead exactly on target and hands control back to the playback clock. */
+/** scrubFinish - lands the playhead exactly on target and hands control back to the playback clock. */
 function scrubFinish(bar) {
   _scrub.animating = false;
   _salonSimSeconds = _scrub.target * _salonDurationSec;
@@ -2078,7 +2209,7 @@ function scrubFinish(bar) {
 }
 
 /**
- * playSalonPiece — starts audio playback with a smooth raised-cosine fade-in and auto-advances across the recital program.
+ * playSalonPiece - starts audio playback with a smooth raised-cosine fade-in and auto-advances across the recital program.
  */
 function playSalonPiece() {
   const work = _salonMusicWorks[_salonActiveIdx];
@@ -2087,7 +2218,7 @@ function playSalonPiece() {
 
   // Repertoire-only works have no recording yet
   if (_salonActiveIdx >= _salonPlayableCount || !work.audio) {
-    showTheaterToast('In Active Solo Repertoire — Studio Recording Coming Soon');
+    showTheaterToast('In Active Solo Repertoire · Studio Recording Coming Soon');
     return;
   }
 
@@ -2193,7 +2324,7 @@ function playSalonPiece() {
 }
 
 /**
- * pauseSalonPiece — smoothly ramps volume down before pausing so chords never click on stop.
+ * pauseSalonPiece - smoothly ramps volume down before pausing so chords never click on stop.
  * @param {{fadeMs?: number}} [opts]
  */
 function pauseSalonPiece(opts = {}) {
@@ -2224,7 +2355,7 @@ function pauseSalonPiece(opts = {}) {
 }
 
 /**
- * updateSalonTimeline — updates scrub bar fill and timestamp labels.
+ * updateSalonTimeline - updates scrub bar fill and timestamp labels.
  */
 function updateSalonTimeline() {
   if (_scrub.dragging || _scrub.animating) return;   // springs own the needle while scrubbing
@@ -2239,7 +2370,7 @@ function updateSalonTimeline() {
 }
 
 /**
- * setupUrtextCanvas — initialises the Classical Grand Staff Canvas.
+ * setupUrtextCanvas - initialises the Classical Grand Staff Canvas.
  */
 function setupUrtextCanvas() {
   _urtextCanvas = document.getElementById('urtext-canvas');
@@ -2270,7 +2401,7 @@ function setupUrtextCanvas() {
 }
 
 /**
- * startUrtextAnimation — runs continuous render loop (taut piano string rest tremor + active harmonic waves).
+ * startUrtextAnimation - runs continuous render loop (taut piano string rest tremor + active harmonic waves).
  * No-op while #piano is off-screen; the IntersectionObserver resumes it.
  */
 function startUrtextAnimation() {
@@ -2286,7 +2417,7 @@ function startUrtextAnimation() {
 }
 
 /**
- * stopUrtextAnimation — cancels the render loop (called when #piano leaves the viewport).
+ * stopUrtextAnimation - cancels the render loop (called when #piano leaves the viewport).
  */
 function stopUrtextAnimation() {
   cancelAnimationFrame(_urtextAnimId);
@@ -2294,7 +2425,7 @@ function stopUrtextAnimation() {
 }
 
 /**
- * drawUrtextFrame — renders the Urtext 5-line grand staff, barlines, taut string micro-tremor, and measure-bar harmonic waves.
+ * drawUrtextFrame - renders the Urtext 5-line grand staff, barlines, taut string micro-tremor, and measure-bar harmonic waves.
  */
 function drawUrtextFrame(phase) {
   if (!_urtextCanvas || !_urtextCtx) return;
@@ -2421,7 +2552,7 @@ window.addEventListener('resize', () => {
 });
 
 /**
- * openWorkById — helper to open the rich detail modal from any link or button.
+ * openWorkById - helper to open the rich detail modal from any link or button.
  * @param {string} id
  */
 function openWorkById(id) {
@@ -2440,7 +2571,7 @@ window.openWorkById = openWorkById;
    ============================================================ */
 
 /**
- * escHtml — escapes a string for safe insertion into HTML.
+ * escHtml - escapes a string for safe insertion into HTML.
  * @param {string} str
  * @returns {string}
  */
@@ -2455,7 +2586,7 @@ function escHtml(str) {
 }
 
 /**
- * setTextContent — safely sets the textContent of an element matched by selector.
+ * setTextContent - safely sets the textContent of an element matched by selector.
  * @param {string} selector
  * @param {string} text
  */
@@ -2465,7 +2596,7 @@ function setTextContent(selector, text) {
 }
 
 /* ============================================================
-   11. COPY EMAIL (binding — function defined in §1)
+   11. COPY EMAIL (binding - function defined in §1)
    ============================================================ */
 // copyEmail() is defined in §1 and exposed on window.
 // The HTML uses onclick="copyEmail()" directly.
@@ -2474,7 +2605,7 @@ function setTextContent(selector, text) {
    11b. HORIZONS AMBIENT ATMOSPHERE CONTROLLER
    ============================================================ */
 /**
- * initHorizonsAura — manages atmospheric chromatic auras on pillar hover/touch.
+ * initHorizonsAura - manages atmospheric chromatic auras on pillar hover/touch.
  * Completely responsive and agnostic to viewport minimize/maximize.
  */
 function initHorizonsAura() {
@@ -2510,10 +2641,10 @@ function initHorizonsAura() {
 }
 
 /* ============================================================
-   11c. TOOLS DOCK INTERACTION CONTROLLER (Google Workspace Style)
+   11c. TOOLS DOCK INTERACTION CONTROLLER (Interactive Dock Style)
    ============================================================ */
 /**
- * initToolDockInteraction — manages click & touch toggle for tool popovers.
+ * initToolDockInteraction - manages click & touch toggle for tool popovers.
  */
 function initToolDockInteraction() {
   const dockItems = document.querySelectorAll('.tool-dock-item');
@@ -2537,7 +2668,7 @@ function initToolDockInteraction() {
 }
 
 /* ============================================================
-   12. INITIALISATION — DOMContentLoaded entry point
+   12. INITIALISATION - DOMContentLoaded entry point
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -2552,7 +2683,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* ---- B2. Horizons Ambient Atmosphere ---- */
   initHorizonsAura();
 
-  /* ---- B3. Tools Google Workspace Dock ---- */
+  /* ---- B3. Tools Interactive Dock ---- */
   initToolDockInteraction();
 
   /* ---- C. Modal close wiring ---- */
@@ -2581,8 +2712,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* ---- G. Render works grid ---- */
   renderWorksGrid(works);
 
-  /* ---- H. Wire up works filter buttons ---- */
+  /* ---- H. Wire up works filter buttons & carousel ---- */
   initWorksFilter();
+  initWorksCarousel();
 
   /* ---- I. Render piano repertoire ---- */
   renderPianoGrid(works);
@@ -2617,7 +2749,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  console.info('[Luthfi] Portfolio initialised ✓ — profile loaded, works loaded:', works.length);
+  console.info('[Luthfi] Portfolio initialised ✓ - profile loaded, works loaded:', works.length);
 });
 
 /* ============================================================
@@ -2628,23 +2760,23 @@ const STRATEGIC_DISCIPLINES = {
   overture: {
     id: "overture",
     theme: "overture",
-    title: "Synthesized Kinetic Reflexes — Polymath Overview",
-    kicker: "TRI-DISCIPLINE MASTER OVERTURE · AMBIENT FEED",
-    badge: "Tri-Discipline Composite",
-    description: "Unified synthesis of Grandmaster positional chess calculation, high-accuracy European geospatial deduction, and high-BPM multi-finger rhythm reflexes.",
-    repertoireLabel: "Synthesized Domains:",
-    repertoireLine: "Positional Game Theory · European Topographical Meta · Virtuoso Multi-Finger Mechanics",
+    title: "Strategic & Kinetic Overview",
+    kicker: "TRI-DISCIPLINE OVERVIEW · AMBIENT FEED",
+    badge: "Three Disciplines",
+    description: "Competitive chess, GeoGuessr regional deduction, and high-BPM rhythm games.",
+    repertoireLabel: "Disciplines:",
+    repertoireLine: "Chess Strategy · European GeoGuessr · High-BPM Rhythm Games",
     videoSrc: "assets/video/overture-montage.mp4",
-    videoTitle: "Tri-Discipline Master Overture Montage",
-    focus: "Tri-Discipline Composite Master Feed"
+    videoTitle: "Tri-Discipline Overview Montage",
+    focus: "Tri-Discipline Overview Feed"
   },
   chess: {
     id: "chess",
     theme: "chess",
-    title: "Chess — Competitive Strategy",
+    title: "Chess: Competitive Strategy",
     kicker: "REPRESENTATIVE REEL · CHESS STRATEGY",
-    badge: "Campus & IAPI Champion",
-    description: "Deep positional play, dynamic tactical foresight, and sharp opening theoretical preparation. Campus and national competitive tournament champion.",
+    badge: "IAIPI Campus Champion 2025",
+    description: "Positional play, tactical calculation, and opening study. 1st Place winner at the 2025 IAIPI Bandung Campus Chess Tournament.",
     repertoireLabel: "Favorite Repertoire:",
     repertoireLine: "Caro-Kann Defense · Queen's Gambit · Sicilian Najdorf Variation",
     videoSrc: "assets/video/chess-showcase.mp4",
@@ -2654,12 +2786,12 @@ const STRATEGIC_DISCIPLINES = {
   geoguessr: {
     id: "geoguessr",
     theme: "geoguessr",
-    title: "GeoGuessr — Regional Topography",
+    title: "GeoGuessr: Regional Topography",
     kicker: "ACTIVE FEED · GEOGUESSR TOPOGRAPHY",
     badge: "European Meta Specialist",
-    description: "High-accuracy regional deduction via architectural nuances, flora geography, utility infrastructure, road meta, and linguistic visual cues.",
+    description: "I pinpoint locations across Europe and beyond by reading road markings, utility poles, architecture, local plants, and language scripts.",
     repertoireLabel: "Domain Focus:",
-    repertoireLine: "European Meta · Regional Topography · High-Accuracy Location Inference",
+    repertoireLine: "European Meta · Regional Topography · Location Inference",
     videoSrc: "assets/video/geoguessr-showcase.mp4",
     videoTitle: "GeoGuessr European Meta Deduction",
     focus: "European Meta Deduction"
@@ -2667,15 +2799,15 @@ const STRATEGIC_DISCIPLINES = {
   rhythm: {
     id: "rhythm",
     theme: "rhythm",
-    title: "Rhythm Games — High-BPM Kinetic Reflexes",
-    kicker: "REPRESENTATIVE REEL · KINETIC REFLEXES",
-    badge: "High-BPM Kinetic Reflexes",
-    description: "Million Master in Cytus; elite multi-finger coordination across VOEZ, Deemo, Dynamix, BanG Dream!, and osu! Directly connects multi-finger kinetic speed to virtuoso classical piano mechanics.",
-    repertoireLabel: "Kinetic Link:",
-    repertoireLine: "Directly connects multi-finger kinetic speed & finger independence to virtuoso classical piano mechanics.",
+    title: "Rhythm Games: High-BPM Reflexes",
+    kicker: "REPRESENTATIVE REEL · HIGH-BPM COORDINATION",
+    badge: "High-BPM Coordination",
+    description: "Million Master in Cytus, with multi-finger play across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!. That finger speed and independence carries directly into my classical piano practice.",
+    repertoireLabel: "Games & Piano Link:",
+    repertoireLine: "Cytus · VOEZ · Deemo · Dynamix · BanG Dream! · osu!",
     videoSrc: "assets/video/rhythm-showcase.mp4",
     videoTitle: "High-BPM Multi-Finger Rhythm Showcase (Representative Reel)",
-    focus: "Representative Kinetic Discipline Reel"
+    focus: "Representative Rhythm Reel"
   }
 };
 
@@ -2684,11 +2816,11 @@ let _theaterSoundUnmuted = false;
 let _theaterInView = false;
 
 /* Zero-404 policy: a video is only requested once its file is listed here.
-   The Overture is intentionally absent — it shows the static overture-master-titled.png poster. */
+   The Overture is intentionally absent - it shows the static overture-master-titled.png poster. */
 const THEATER_PUBLISHED_VIDEOS = new Set(['assets/video/chess-showcase.mp4', 'assets/video/geoguessr-showcase.mp4', 'assets/video/rhythm-showcase.mp4']);
 const THEATER_STANDBY_MSG = 'Match Telemetry & Analysis Reel currently in post-production (1080p 60fps). Full footage dropping soon.';
 
-/** showTheaterPoster — hides the <video> and reveals the standby poster (never throws). */
+/** showTheaterPoster - hides the <video> and reveals the standby poster (never throws). */
 function showTheaterPoster() {
   const video  = document.getElementById('strategic-video-player');
   const poster = document.getElementById('theater-standby-poster');
@@ -2696,7 +2828,7 @@ function showTheaterPoster() {
   if (poster) poster.style.display = 'flex';
 }
 
-/** setTheaterSoundState — single source of truth for the Soundstage toggle (all 4 states). */
+/** setTheaterSoundState - single source of truth for the Soundstage toggle (all 4 states). */
 function setTheaterSoundState(unmuted) {
   _theaterSoundUnmuted = !!unmuted;
   const btn   = document.getElementById('theater-soundstage-toggle');
@@ -2712,7 +2844,7 @@ function setTheaterSoundState(unmuted) {
 }
 
 /**
- * loadAndPlayTheaterVideo — loads src into the 16:9 stage and plays it on loop.
+ * loadAndPlayTheaterVideo - loads src into the 16:9 stage and plays it on loop.
  * Falls back to the standby poster when the file is unpublished, errors, or playback is blocked.
  * @param {string} src
  * @param {{muted?: boolean}} [opts]
@@ -2748,7 +2880,7 @@ async function loadAndPlayTheaterVideo(src, { muted = true } = {}) {
   }
 }
 
-/** playEchoVideos — drives the frosted accordion echo only for published footage. */
+/** playEchoVideos - drives the frosted accordion echo only for published footage. */
 function syncTheaterEchoes(activeId) {
   document.querySelectorAll('.theater-accordion-item').forEach(item => {
     const echo = item.querySelector('.theater-video-echo');
@@ -2766,7 +2898,7 @@ function syncTheaterEchoes(activeId) {
 }
 
 /**
- * selectStrategicDiscipline — 100% click-driven. Clicking a collapsed bar opens it and plays its
+ * selectStrategicDiscipline - 100% click-driven. Clicking a collapsed bar opens it and plays its
  * feed with sound; clicking the already-open bar collapses all 3 and returns to the Overture.
  */
 function selectStrategicDiscipline(id) {
@@ -2847,12 +2979,12 @@ function selectStrategicDiscipline(id) {
 }
 window.selectStrategicDiscipline = selectStrategicDiscipline;
 
-/** handleTheaterMouseLeave — retained as a no-op: selection is click-only, never auto-reset. */
+/** handleTheaterMouseLeave - retained as a no-op: selection is click-only, never auto-reset. */
 function handleTheaterMouseLeave() { /* intentionally empty */ }
 window.handleTheaterMouseLeave = handleTheaterMouseLeave;
 
 /**
- * toggleTheaterSoundstage — Acoustic Sovereignty: works in all 4 states (overture + 3 disciplines).
+ * toggleTheaterSoundstage - Acoustic Sovereignty: works in all 4 states (overture + 3 disciplines).
  * Unmuting pauses the Classical Piano Recital so audio streams never collide.
  */
 function toggleTheaterSoundstage(e) {
@@ -2869,7 +3001,7 @@ function toggleTheaterSoundstage(e) {
 window.toggleTheaterSoundstage = toggleTheaterSoundstage;
 
 /**
- * showTheaterToast — luxury champagne toast (obsidian glass pill, auto-dismiss).
+ * showTheaterToast - luxury champagne toast (obsidian glass pill, auto-dismiss).
  */
 function showTheaterToast(msg) {
   let toast = document.querySelector('.theater-toast');
@@ -2889,9 +3021,9 @@ function showTheaterToast(msg) {
 }
 window.showTheaterToast = showTheaterToast;
 
-/** handleTheaterPosterClick — launches the active feed, or raises the standby toast when unpublished. */
+/** handleTheaterPosterClick - launches the active feed, or raises the standby toast when unpublished. */
 function handleTheaterPosterClick() {
-  if (_activeStrategicId === 'overture') return;   // static poster — nothing to launch
+  if (_activeStrategicId === 'overture') return;   // static poster - nothing to launch
   const data = STRATEGIC_DISCIPLINES[_activeStrategicId];
   if (!data || !THEATER_PUBLISHED_VIDEOS.has(data.videoSrc)) {
     showTheaterToast(THEATER_STANDBY_MSG);
@@ -2901,7 +3033,7 @@ function handleTheaterPosterClick() {
 }
 window.handleTheaterPosterClick = handleTheaterPosterClick;
 
-/** initStrategicTheater — muted Overture autoplay while in view; pause when scrolled away. */
+/** initStrategicTheater - muted Overture autoplay while in view; pause when scrolled away. */
 function initStrategicTheater() {
   const consoleEl = document.getElementById('strategic-theater');
   const video = document.getElementById('strategic-video-player');
@@ -2927,39 +3059,80 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else initStrategicTheater();
 
 /* ============================================================
-   PHASE 10: DIPLOMATIC DISPATCH CONSOLE (WAX SEAL COMPRESSION)
+   CONTACT FORM HANDLER (FORMSPREE + GRACEFUL MAILTO FALLBACK)
    ============================================================ */
-function handleDiplomaticDispatch(e) {
+// Replace with your Formspree form ID (e.g. "xabcd123") to activate direct inbox delivery.
+const FORMSPREE_FORM_ID = 'REPLACE_WITH_FORMSPREE_ID';
+
+async function handleDiplomaticDispatch(e) {
   if (e) e.preventDefault();
+  const form = document.getElementById('diplomatic-dispatch-form');
   const btn = document.getElementById('dispatch-submit-btn');
   const textEl = document.getElementById('dispatch-submit-text');
+  const statusEl = document.getElementById('dispatch-status-msg');
   const nameEl = document.getElementById('dispatch-name');
+  const emailEl = document.getElementById('dispatch-email');
   const domainEl = document.getElementById('dispatch-domain');
   const msgEl = document.getElementById('dispatch-message');
 
   const name = nameEl ? nameEl.value.trim() : '';
-  const domain = domainEl ? domainEl.value.trim() : 'Scholarly Inquiry';
+  const email = emailEl ? emailEl.value.trim() : '';
+  const domain = domainEl ? domainEl.value.trim() : 'Portfolio Inquiry';
   const msg = msgEl ? msgEl.value.trim() : '';
 
-  if (btn) {
-    btn.classList.add('wax-sealing');
-    if (textEl) textEl.textContent = 'Compressing Golden Wax Seal...';
+  if (FORMSPREE_FORM_ID && FORMSPREE_FORM_ID !== 'REPLACE_WITH_FORMSPREE_ID') {
+    if (btn) btn.disabled = true;
+    if (textEl) textEl.textContent = 'Sending...';
+    if (statusEl) statusEl.textContent = '';
+
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          subject: domain,
+          message: msg,
+          _subject: `[Portfolio] ${domain} - ${name}`
+        })
+      });
+
+      if (!res.ok) throw new Error('Formspree response error');
+
+      if (textEl) textEl.textContent = 'Message Sent ✓';
+      if (statusEl) statusEl.textContent = 'Thank you. Your message has been delivered.';
+      if (form) form.reset();
+
+      setTimeout(() => {
+        if (textEl) textEl.textContent = 'Send Message';
+        if (btn) btn.disabled = false;
+      }, 3200);
+    } catch (err) {
+      if (textEl) textEl.textContent = 'Send Message';
+      if (btn) btn.disabled = false;
+      if (statusEl) {
+        statusEl.textContent = 'Could not send right now. Please email luthfifauzan353@gmail.com directly.';
+      }
+    }
+    return;
   }
 
+  if (statusEl) {
+    statusEl.textContent = 'Direct inbox activates once Formspree Form ID is connected; opening your email client as fallback.';
+  }
+  if (textEl) textEl.textContent = 'Opening Email Client...';
+
+  const subject = encodeURIComponent(`[Portfolio] ${domain} - ${name}`);
+  const body = encodeURIComponent(`From: ${name}${email ? ` (${email})` : ''}\nSubject: ${domain}\n\n${msg}`);
+  window.location.href = `mailto:luthfifauzan353@gmail.com?subject=${subject}&body=${body}`;
+
   setTimeout(() => {
-    if (btn) btn.classList.remove('wax-sealing');
-    if (textEl) textEl.textContent = 'Treatise Sealed & Transmitted ✓';
-
-    const subject = encodeURIComponent(`[Archival Dispatch] ${domain} — ${name}`);
-    const body = encodeURIComponent(`Correspondent: ${name}\nDomain: ${domain}\n\n${msg}`);
-    window.location.href = `mailto:luthfifauzan353@gmail.com?subject=${subject}&body=${body}`;
-
-    setTimeout(() => {
-      if (textEl) textEl.textContent = 'Seal & Dispatch Treatise';
-      const form = document.getElementById('diplomatic-dispatch-form');
-      if (form) form.reset();
-    }, 3200);
-  }, 420);
+    if (textEl) textEl.textContent = 'Send Message';
+  }, 2600);
 }
 window.handleDiplomaticDispatch = handleDiplomaticDispatch;
 
@@ -3053,69 +3226,6 @@ window.handleDiplomaticDispatch = handleDiplomaticDispatch;
       cursor.classList.remove('cursor-hover');
     }
   });
-
-  // Gravitational Lens Magnetic Pull on Typography & Nav Links
-  const magneticEls = document.querySelectorAll('.hero-name, .section-title, .nav-link, .subsection-title');
-  magneticEls.forEach(el => {
-    el.addEventListener('mousemove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const dx = (e.clientX - centerX) * 0.055;
-      const dy = (e.clientY - centerY) * 0.055;
-      el.style.transform = `translate(${dx}px, ${dy}px)`;
-      el.style.transition = 'transform 0.1s ease';
-    });
-    el.addEventListener('mouseleave', () => {
-      el.style.transform = '';
-      el.style.transition = 'transform 0.42s cubic-bezier(0.16, 1, 0.3, 1)';
-    });
-  });
-
-  // Phase 0: Gravitational pull on hairline dividers.
-  // Within 80px the header bows ≤2px toward the cursor and its hairline + heading
-  // shift to luminous #dfc285 (class .hairline-attracted; transitions live in CSS).
-  const HAIRLINE_SELECTOR = '.tools-group-header, .salon-program-header, .dispatch-console-header';
-  const HAIRLINE_RADIUS   = 80;
-  const hairlineReduced   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let hairlineQueued = false;
-
-  function updateHairlinePull() {
-    hairlineQueued = false;
-    document.querySelectorAll(HAIRLINE_SELECTOR).forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -HAIRLINE_RADIUS || r.top > window.innerHeight + HAIRLINE_RADIUS) {
-        el.classList.remove('hairline-attracted');
-        return;
-      }
-      // distance from the cursor to the nearest point of the header box
-      const nx = Math.max(r.left, Math.min(mouseX, r.right));
-      const ny = Math.max(r.top,  Math.min(mouseY, r.bottom));
-      const dist = Math.hypot(mouseX - nx, mouseY - ny);
-      if (dist <= HAIRLINE_RADIUS) {
-        const strength = 1 - dist / HAIRLINE_RADIUS;                  // 0 → 1
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
-        const px = Math.max(-1, Math.min(1, (mouseX - cx) / Math.max(1, r.width / 2)));
-        const py = Math.max(-1, Math.min(1, (mouseY - cy) / Math.max(1, r.height / 2)));
-        const pull = hairlineReduced ? 0 : 2 * strength;               // ≤ 2px
-        el.style.setProperty('--hairline-dx', `${(px * pull).toFixed(2)}px`);
-        el.style.setProperty('--hairline-dy', `${(py * pull).toFixed(2)}px`);
-        el.style.setProperty('--hairline-glow', strength.toFixed(2));
-        el.classList.add('hairline-attracted');
-      } else if (el.classList.contains('hairline-attracted')) {
-        el.classList.remove('hairline-attracted');
-        el.style.removeProperty('--hairline-dx');
-        el.style.removeProperty('--hairline-dy');
-        el.style.removeProperty('--hairline-glow');
-      }
-    });
-  }
-  document.addEventListener('mousemove', () => {
-    if (hairlineQueued) return;
-    hairlineQueued = true;
-    requestAnimationFrame(updateHairlinePull);
-  }, { passive: true });
 })();
 
 /* ============================================================
@@ -3125,7 +3235,7 @@ window.handleDiplomaticDispatch = handleDiplomaticDispatch;
    observed individually and get .ink-revealed as they enter the viewport.
    ============================================================ */
 (function initInkBleedTitles() {
-  // Every .section-title, .subsection-title and .contact-title is observed individually —
+  // Every .section-title, .subsection-title and .contact-title is observed individually -
   // no title is revealed early by its parent section's .reveal.
   const titles = Array.from(document.querySelectorAll('.section-title, .subsection-title, .contact-title'));
   if (!titles.length) return;

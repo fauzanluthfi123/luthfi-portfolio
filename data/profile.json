@@ -1,14 +1,14 @@
 {
   "name": "Luthfi Fauzan",
-  "location": "Bandung, West Java, Indonesia · Open to Relocation & Remote",
+  "location": "Bandung, West Java, Indonesia · Open to Relocation (Jabodetabek) & Remote",
   "email": "luthfifauzan353@gmail.com",
-  "headline": "Operations & Process Automation Specialist · AI Engineer in Training · Polymath",
-  "bio": "Luthfi Fauzan is a polymath whose intellectual architecture spans mathematical modal logic, speculative botanical literature, classical piano virtuosity, fine art realism, and high-performance process automation, a rare convergence forged through Olympiad-level competition in mathematics and astronomy, rigorous academic study in Quranic hermeneutics, and hands-on community leadership at scale. A decorated competitive scholar and self-directed autodidact, he is currently deepening his technical edge through a mentor-led AI Engineering bootcamp while pursuing original research that bridges formal logic, Islamic metaphysics, and machine learning theory. His work defies disciplinary boundaries, embodying the conviction that the most consequential innovations emerge precisely at the intersections others leave unexplored.",
+  "headline": "Operations & Administration Specialist · Python & AI Builder",
+  "bio": "I work in operations and administration, build practical tools in Python, and spend my free time working through math and physics problems, playing classical piano, drawing, and writing. Over the past four years I have helped run a 40,000+ member online community with a 16-person staff team, checked 50-100 daily garment orders in MS Excel against physical stock, and matched courier parcel manifests on the ground. Outside work, I hold a Bachelor's degree (S.Ag.) in Quranic Studies and Tafsir, study in a mentor-led AI engineering track, and use this website as one home for both my work and the things I enjoy exploring.",
   "stats": {
+    "communityManaged": "40,000+ Community · 16 Staff",
+    "englishLevel": "C2 English · EF SET 71/100",
     "typingSpeed": "100 WPM · 98% Accuracy",
-    "englishLevel": "C2 Proficient · EF SET 71/100",
-    "communityManaged": "40,000+ Members Governed",
-    "chessTitle": "Campus Chess Champion 2025"
+    "technicalProof": "Python & AI · 20/20 Pytest"
   },
   "socials": [
     {
@@ -74,26 +74,26 @@
       "name": "English",
       "watermark": "Albion",
       "native": "English",
-      "level": "C2 Proficient / Professional",
-      "percent": 87,
-      "detail": "EF SET 71/100 · Oxford C2 Equivalent"
+      "level": "C2 Proficient",
+      "percent": 85,
+      "detail": "EF SET 71/100 · Speaking 81 C2, Reading 80 C2, Listening 63 C1, Writing 59 B2"
     },
     {
       "code": "ID",
       "name": "Indonesian",
       "watermark": "Nusantara",
       "native": "Bahasa",
-      "level": "Native / Mother Tongue",
+      "level": "Native",
       "percent": 100,
-      "detail": "Scholarly, Literary & Scientific Medium"
+      "detail": "Daily Work, Academic Writing & Documentation"
     },
     {
       "code": "SU",
       "name": "Sundanese",
       "native": "ᮘᮞ ᮞᮥᮔ᮪ᮓ",
-      "level": "Fluent / Heritage",
+      "level": "Native",
       "percent": 95,
-      "detail": "West Java Vernacular & Oral Tradition"
+      "detail": "Everyday Spoken Language in West Java"
     },
     {
       "code": "JA",
@@ -101,33 +101,33 @@
       "native": "日本語",
       "level": "Elementary · JLPT N5",
       "percent": 30,
-      "detail": "JLPT N5 · EJU Mathematics Prep"
+      "detail": "JLPT N5 · Preparing for EJU Mathematics"
     },
     {
       "code": "AR",
       "name": "Arabic",
       "native": "العربية",
-      "level": "Conversational / Exegetical",
+      "level": "Intermediate Reading",
       "percent": 55,
-      "detail": "Classical Quranic Hermeneutics & Kalam"
+      "detail": "Unvocalized Arabic Texts (Kitab Gundul), Nahwu & Sharaf"
     }
   ],
   "certificates": [
     {
-      "title": "EF SET English Certificate — C2 Proficient (71/100)",
+      "title": "EF SET English Certificate: C2 Proficient (71/100)",
       "issuer": "EF Education First",
       "year": 2026,
       "url": "https://cert.efset.org/yFmbSW",
       "file": "assets/certificates/EF SET 90-Minutes Test Certificate Luthfi Fauzan.pdf"
     },
     {
-      "title": "Typing.com 100 WPM",
-      "issuer": "Typing.com · 98% Accuracy",
+      "title": "Certified Touch-Typing: 100 WPM (98% Accuracy)",
+      "issuer": "Typing.com",
       "year": 2026,
       "file": "assets/certificates/Typing.com Certificate Luthfi Fauzan.pdf"
     },
     {
-      "title": "Microsoft Applied Skills: Developing Agents in Microsoft Foundry · ID: 393C6DE4752CBF84",
+      "title": "Microsoft Applied Skills: Developing Agents in Microsoft Foundry (ID: 393C6DE4752CBF84)",
       "issuer": "Microsoft",
       "year": 2026,
       "file": "assets/certificates/Microsoft Foundry Credential Luthfi Fauzan.pdf"
@@ -139,26 +139,32 @@
       "file": "assets/certificates/Python Kaggle Certificate Luthfi Fauzan.png"
     },
     {
-      "title": "Finance Series 8.0 – Investment Banking",
+      "title": "Finance Series 8.0: Investment Banking",
       "issuer": "Dibimbing.id",
       "year": 2026,
       "file": "assets/certificates/Dibimbing Finance - Investment Banking Certificate Luthfi Fauzan.pdf"
     },
     {
-      "title": "Fundamentals of Digital Marketing · ID: 478186342",
+      "title": "Fundamentals of Digital Marketing (ID: 478186342)",
       "issuer": "Google",
       "year": 2026,
       "file": "assets/certificates/Fundamentals of digital marketing _ Google Certificate Luthfi Fauzan.pdf"
     },
     {
-      "title": "AAJI & AASI Regulatory Licenses",
-      "issuer": "Asosiasi Asuransi Jiwa & Syariah Indonesia",
+      "title": "AAJI License (2026 - 2028)",
+      "issuer": "Asosiasi Asuransi Jiwa Indonesia",
       "year": 2026,
-      "validity": "2026–2028",
+      "validity": "2026 - 2028",
       "file": "assets/certificates/AAJI Certificate Luthfi Fauzan.pdf"
     },
     {
-      "title": "Campus Chess Champion Certificate",
+      "title": "Amazing Mandarin Conversation",
+      "issuer": "Kunkwan Indonesia",
+      "year": 2026,
+      "file": "assets/certificates/Amazing Mandarin Conversation Certificate Luthfi Fauzan.pdf"
+    },
+    {
+      "title": "1st Place Campus Chess Tournament",
       "issuer": "IAIPI Bandung",
       "year": 2025,
       "file": "assets/certificates/Chess Certificate Luthfi Fauzan.pdf"
@@ -166,189 +172,183 @@
   ],
   "education": [
     {
-      "degree": "Bachelor Degree (S.Ag.) — Quranic Studies & Tafsir",
+      "degree": "Bachelor of Arts (S.Ag.) | Quranic Studies & Tafsir",
       "institution": "Institut Agama Islam Persis (IAIPI) Bandung",
-      "period": "2024–2026",
+      "period": "2024 - 2026",
       "gpa": 3.54,
-      "badge": "Accepted Thesis",
+      "badge": "Published Thesis",
       "type": "undergraduate",
       "highlights": [
-        "Accepted Undergraduate Thesis: \"Politics of Hierarchy: Progenic Prophets Family\"",
-        "Core Analytical Coursework: Formal Logic (Mantiq), Islamic Epistemology (Kalam), Comparative Hermeneutics & Digitalisasi Al-Qur'an"
+        "Thesis: \"Prophetic Political Regeneration and Family Lineage Hierarchy in the Qur'an\" (archived on Zenodo)",
+        "Coursework: Research Methodology, Statistics, Entrepreneurship, and English Discourse. Award: 1st Place Campus Chess Tournament (2025)."
       ]
     },
     {
-      "degree": "Diploma 2 (D2) — Arabic Language & Literature",
+      "degree": "Diploma 2 (D2) | Arabic Language & Literature",
       "institution": "Ma'had Al-Imarat Bandung",
-      "period": "2021–2024",
+      "period": "2021 - 2024",
       "grade": 72.06,
-      "badge": "Classical Linguistics",
+      "badge": "Arabic Medium",
       "type": "associate",
       "highlights": [
-        "Classical Arabic Grammar (Nahwu/Sharaf), Morphological Analysis, Translation, and Structured Syntax, foundational structural grammar informing computational linguistics and text analysis"
+        "Full Arabic-medium instruction in Nahwu, Sharaf, Qira'ah, and Tabligh, focused on reading unvocalized Arabic texts (kitab gundul), text memorization, and a final graduation paper."
       ]
     },
     {
-      "degree": "High School Diploma — Natural Sciences (IPA)",
+      "degree": "High School Diploma | Natural Sciences (IPA)",
       "institution": "SMAN 6 Cimahi",
-      "period": "2018–2021",
+      "period": "2018 - 2021",
       "grade": 78.5,
-      "badge": "Math & Astronomy Olympiad",
+      "badge": "Math & Astronomy",
       "type": "highschool",
       "highlights": [
-        "Rank #1 Mathematics in High School Cohort (2018)",
-        "Top 20 Bandung City Astronomy Olympiad (2019/2020)"
+        "1st Place in Cohort Mathematics Assessment (2018) and Top 20 in the Bandung City Astronomy Olympiad (2019/2020)."
       ]
     },
     {
-      "degree": "AI Engineering Track — Independent Mentor-Led Curriculum",
+      "degree": "AI Engineering Track | Independent Mentor-Led Curriculum",
       "institution": "Independent Mentor-Led Technical Program",
-      "period": "2026–Present",
-      "badge": "First-Principles ML",
+      "period": "2026 - Present",
+      "badge": "Python & ML",
       "type": "bootcamp",
       "highlights": [
-        "Completed Modules: Python Core & Algorithms, Automated ETL/CSV Pipelines (0.0005s runtime), NumPy Linear Algebra, Sigmoid/Softmax & Cross-Entropy, Leak-Free Multivariate Z-Score Classifiers, Chain-Rule Backpropagation (<1e-9 gradient check), and a 2-Layer Raw NumPy Neural Network solving XOR at 100% accuracy",
-        "Engineered Clean Architecture Desktop & Web Applications with 20/20 Pytest coverage and LLM API integration"
+        "Built a Python CSV data cleaner (0.0005s runtime), raw NumPy classifiers and a 2-layer XOR neural network (<1e-9 gradient check), and a 4-layer desktop journaling app backed by 20/20 passing Pytest unit tests."
       ]
     },
     {
       "degree": "Japanese Language & CS Scholarship Pathway",
       "institution": "PT Yurinoki Nihongo",
-      "period": "2026–Present",
-      "badge": "Target Pathway · Japan CS 2030",
+      "period": "2026 - Present",
+      "badge": "Japan CS 2030",
       "type": "language",
       "highlights": [
-        "Target Pathway: LPK Selection Gate (May–June 2027) → Nihongo Gakkou (April 2028) → S1 Computer Science / AI Engineering in Japan (April 2030)",
-        "Target Benchmarks: JLPT N2 & EJU Mathematics Course 2 (targeting Japanese National/Imperial Universities & scholarship tracks)"
+        "Long-term study plan: LPK Selection Gate (May - June 2027) -> Nihongo Gakkou (April 2028) -> S1 Computer Science / AI Engineering in Japan (April 2030).",
+        "Study targets: JLPT N2 and EJU Mathematics Course 2 for Japanese university scholarship tracks."
       ]
     }
   ],
   "experience": [
     {
       "role": "Head Administrator / Operations & Community Manager",
-      "organization": "Empire of Caveine — Remote",
-      "period": "Jun 2024 – Present",
+      "organization": "Empire of Caveine | Remote, Freelance",
+      "period": "Jun 2024 - Present",
       "highlights": [
-        "Direct daily operations for a 40,000+ member digital community and supervise a 16-member cross-functional staff team, maintaining zero critical escalation incidents across 2.5 years",
-        "Authored an 81-page codified operational SOP and governance charter (Piagam Agung 33 pp. & Kitab Hukum 48 pp.), establishing a 6-tier violation and escalation matrix (Golongan I–VI), evidentiary logging standards, and staff discretion limits",
-        "Built standardized staff recruitment, vetting, onboarding documentation, and shift accountability trackers in MS Excel and Google Sheets while executing fact-based dispute mediation"
+        "I manage daily operations for a 40,000+ member online community and supervise a 16-person staff team, keeping 2.5+ years running with zero major escalations.",
+        "I maintain, amend, and enforce all 81 pages of the community rulebook and staff SOP (Piagam Agung 33 pp. & Kitab Hukum 48 pp., covering 6 violation levels / Golongan I-VI) originally written by leadership, including live moderation and raid response.",
+        "I write 3-to-14-page staff SWOT reviews, scored trial recruitment reports, interview panel evaluations, and 3-month conflict logs in MS Word, and track live moderation and staff task backlogs in MS Excel."
       ]
     },
     {
-      "role": "Compliance & Market Data Associate",
-      "organization": "PT Agrodana Futures - Bandung",
-      "period": "Oct 2026 – Present",
+      "role": "Account Executive",
+      "organization": "PT Agrodana Futures | Bandung, Full-Time",
+      "period": "Oct 2026 - Dec 2026",
       "highlights": [
-        "Verify client KYC and onboarding documentation under regulatory compliance protocols, maintaining complete audit readiness and strict data confidentiality",
-        "Track, compile, and report daily macroeconomic indicators and commodity market data in structured spreadsheets to support internal operational analysis"
+        "I reached out to about 50 contacts and clients a month to guide them step by step through account registration and platform setup on MT4 and the Agrodana app.",
+        "I prepared daily market briefings using Forex.com and MT4, covering fundamental and technical analysis, entry price levels, trade suggestions, and stop-loss levels."
       ]
     },
     {
       "role": "Religious Teacher (Guru TPQ)",
-      "organization": "Kuttab Al-Barokah — Kota Bandung",
-      "period": "Sep 2023 – Mar 2026",
+      "organization": "Kuttab Al-Barokah | Kota Bandung, Part-Time",
+      "period": "Sep 2023 - Mar 2026",
       "highlights": [
-        "Taught 8 second-grade elementary students in Iqra/Qur'an reading, surah memorization, and foundational lessons (Fiqh, Tauhid, Akidah, Akhlak) under the school curriculum, contributing input in team curriculum discussions",
-        "Collaborated with 11 fellow teachers to cover classes during staff absences, keeping students on track with Iqra/Qur'an reading and surah memorization under the shared curriculum, and helped facilitate student recreational events"
+        "I taught 8 second-grade students Iqra/Qur'an reading, surah memorization, and foundational lessons (Fiqh, Tauhid, Akidah, Akhlak) under the school curriculum, and shared input during team curriculum discussions.",
+        "I worked with 11 fellow teachers to cover classes during staff absences so students stayed on track, and helped run student recreational events."
       ]
     },
     {
       "role": "Operations & Administration Intern",
-      "organization": "Jamil Industry (Garment / Dress Manufacturing) — Kab. Bandung",
-      "period": "Jun 2025 – Jul 2025",
+      "organization": "Jamil Industry (Garment Manufacturing) | Kab. Bandung, Internship",
+      "period": "Jun 2025 - Jul 2025",
       "highlights": [
-        "Processed, logged, and audited 50–100 daily garment manufacturing orders in MS Excel, achieving zero fulfillment discrepancies through rigorous end-of-day physical-to-ledger inventory reconciliation",
-        "Coordinated daily shift handoffs and workflow sequencing for a 6-person warehouse and production team, resolving vendor and order-fulfillment inquiries within strict SLA targets"
+        "I processed, logged, and checked 50-100 daily garment orders in MS Excel, matching the daily order log against physical stock counts at the end of every shift with zero order discrepancies.",
+        "I coordinated daily shift handoffs and task order for a 6-person warehouse and production team, answering vendor and order-status questions on time."
       ]
     },
     {
       "role": "Logistics Courier (Sprinter) & Operations Admin Support",
-      "organization": "J&T Express — Kab. Bandung",
-      "period": "Jun 2022 – Mar 2024",
+      "organization": "J&T Express | Kab. Bandung, Part-Time / Seasonal Full-Time",
+      "period": "Jun 2022 - Mar 2024",
       "highlights": [
-        "Executed high-SLA routing and delivery fulfillment for 20–50 priority parcels daily across 21 months of continuous express logistics operations",
-        "Supported drop-point administrative workflows by reconciling daily courier waybill manifests against physical parcel logs, resolving route/address escalations, and coordinating with central dispatch"
+        "I delivered 20-50 parcels a day on schedule across 21 months, working after classes on weekdays and full-time on free days and semester breaks.",
+        "I supported drop-point admin work by matching daily courier waybill manifests against physical parcel counts, sorting out address issues, and meeting daily dispatch cutoffs."
       ]
     }
   ],
   "skills": {
-    "Technical & Operational": [
-      "Python · pandas · NumPy",
-      "NLP Preprocessing & Text Analysis",
-      "Microsoft Excel",
-      "Microsoft Word",
-      "Git / GitHub",
-      "VS Code",
-      "ETL Pipeline Engineering",
-      "Process Automation Architecture",
-      "Mathematical Modal Logic",
-      "Differential Calculus & Mechanics",
-      "Clockify · Google Analytics"
+    "Operations & Administration": [
+      "Microsoft Excel (VLOOKUP, IF, Pivot Tables)",
+      "Microsoft Word (Reports, SWOT Reviews, Rulebook Amendments)",
+      "Order & Physical Stock Reconciliation (50-100/day)",
+      "Waybill Manifest Matching & Logistics Support",
+      "Rulebook Maintenance & 6-Level Moderation (Golongan I-VI)",
+      "Team Coordination & Shift Handoffs (16 Staff)",
+      "Daily Market Briefings (MT4 & Forex.com)",
+      "Client Registration & Platform Onboarding",
+      "Clockify · Notion"
     ],
-    "Education & Academic Honors": [
-      "S.Ag. Quranic Studies & Tafsir — IAIPI Bandung (GPA 3.54)",
-      "D2 Arabic Language & Literature — Ma'had Al-Imarat",
-      "AI Engineering Bootcamp (Mentor-Led, 2026–Present)",
-      "Japanese Language Studies — PT Yurinoki Nihongo",
-      "Juara 4–6 Olimpiade Matematika (2016/2017)",
-      "Peringkat ke-20 Olimpiade Astronomi se-Kota Bandung (2019/2020)",
-      "Peringkat 1 Ulangan Matematika se-Angkatan SMA (2018)",
-      "Campus Chess Champion 2025 · IAPI Chess Champion",
-      "Pemain Piano Solo Terbaik SMP & SMA",
-      "Kontestan Debat Agama Islam (2019/2020)"
+    "Code, Data & Technical": [
+      "Python (NumPy, pandas, sqlite3, http.server)",
+      "CSV Data Cleaning & Batch Automation (0.0005s)",
+      "CustomTkinter & SQLAlchemy 2.0",
+      "Pytest Unit Testing (20/20 Passing)",
+      "First-Principles Neural Networks (Raw NumPy)",
+      "Git / GitHub · VS Code",
+      "Google AI Studio · Gemini API",
+      "Calculus, Algebra & EJU Mathematics",
+      "100 WPM Touch Typing (98% Accuracy)"
     ],
-    "Experience & Leadership": [
-      "Head Administrator — Empire of Caveine (40,000+ members, 16 staff)",
-      "Compliance & Market Data Associate - PT Agrodana Futures",
-      "Operations Intern — Jamil Industry (50–100 orders/day, zero fulfillment discrepancies)",
-      "Religious Teacher (Guru TPQ) — Kuttab Al-Barokah (8 second-grade students, 11-teacher team)",
-      "SOP Authoring & Incident Protocol Design",
-      "6-Tier Violation & Escalation Matrix (Golongan I–VI)",
-      "Staff Recruitment, Vetting & Onboarding Documentation",
-      "Conflict Resolution & Cross-Team Coordination",
-      "Inventory Reconciliation & Warehouse Operations"
+    "Languages & Academic": [
+      "English C2 Proficient (EF SET 71/100)",
+      "Indonesian (Native) & Sundanese (Native)",
+      "Arabic Intermediate Reading (Kitab Gundul, Nahwu & Sharaf)",
+      "Japanese Elementary (JLPT N5, Studying for N2)",
+      "S.Ag. Quranic Studies & Tafsir (IAIPI Bandung, GPA 3.54)",
+      "D2 Arabic Language & Literature (Ma'had Al-Imarat)",
+      "AI Engineering Track (Mentor-Led, 2026 - Present)",
+      "Japan CS 2030 Study Pathway (PT Yurinoki Nihongo)"
     ]
   },
   "honors": [
     {
       "icon": "knight",
-      "title": "IAPI Chess Champion 2025",
+      "title": "1st Place Campus Chess Tournament (IAIPI Bandung, 2025)",
       "category": "Chess & Strategy"
     },
     {
       "icon": "astrolabe",
-      "title": "Peringkat ke-20 Olimpiade Astronomi se-Kota Bandung 2019/2020",
+      "title": "Top 20 Bandung City Astronomy Olympiad (2019/2020)",
       "category": "Astronomy & Physics"
     },
     {
       "icon": "euler",
-      "title": "Juara 4–6 Olimpiade Matematika 2016/2017",
+      "title": "4th-6th Place Regional Mathematics Olympiad (2016/2017)",
       "category": "Mathematics"
     },
     {
       "icon": "euler",
-      "title": "Peringkat 1 Ulangan Matematika se-Angkatan SMA 2018",
+      "title": "1st Place High School Cohort Math Assessment (2018)",
       "category": "Mathematics"
     },
     {
       "icon": "scales",
-      "title": "Kontestan Debat Matematika 2015/2016",
+      "title": "Mathematics Debate Contestant (2015/2016)",
       "category": "Debate & Logic"
     },
     {
       "icon": "atom",
-      "title": "Calon Kontestan Olimpiade Sains 2019/2020",
+      "title": "Science Olympiad Candidate (2019/2020)",
       "category": "Natural Sciences"
     },
     {
       "icon": "scales",
-      "title": "Kontestan Debat Agama Islam 2019/2020",
-      "category": "Theology & Debate"
+      "title": "Islamic Studies Debate Contestant (2019/2020)",
+      "category": "Islamic Studies & Debate"
     },
     {
       "icon": "lyre",
-      "title": "Pemain Piano Solo Terbaik di SMP & SMA",
-      "category": "Classical Repertoire"
+      "title": "Best Solo Pianist Award (Middle & High School)",
+      "category": "Classical Piano"
     }
   ],
   "tools_ecosystem": [
@@ -363,7 +363,7 @@
         {
           "name": "Microsoft Word",
           "icon": "assets/icons/microsoft-word.svg",
-          "capability": "SOP & rulebook amendments (81 pp.), SWOT reviews & conflict logs"
+          "capability": "Rulebook amendments (81 pp.), SWOT reviews & conflict logs"
         },
         {
           "name": "MetaTrader",
@@ -373,12 +373,12 @@
         {
           "name": "Clockify",
           "icon": "assets/icons/clockify.png",
-          "capability": "Time tracking, operational audits & shift productivity logging"
+          "capability": "Time tracking and shift focus logs"
         },
         {
           "name": "Notion",
           "icon": "assets/icons/notion.png",
-          "capability": "Project databases & documentation hubs"
+          "capability": "Daily journaling, personal notes & project databases"
         }
       ]
     },
@@ -388,27 +388,27 @@
         {
           "name": "Python (NumPy / pandas)",
           "icon": "assets/icons/python-seeklogo.png",
-          "capability": "Automated CSV/ETL data cleaning, desktop apps & first-principles ML"
+          "capability": "CSV data cleaning scripts, desktop apps & first-principles ML"
         },
         {
           "name": "VS Code",
           "icon": "assets/icons/visual-studio-code.png",
-          "capability": "Main editor for Python pipelines, web projects & CLI tools"
+          "capability": "Main editor for Python scripts, web projects & CLI tools"
         },
         {
           "name": "Git / GitHub",
           "icon": "assets/icons/github.svg",
-          "capability": "Version control, public repositories & automated Vercel deployments"
+          "capability": "Version control, public repositories & Vercel deployments"
         },
         {
           "name": "Google AI Studio",
           "icon": "assets/icons/google-ai-studio.png",
-          "capability": "Gemini API prototyping & prompt engineering"
+          "capability": "Gemini API prototyping & prompt testing"
         },
         {
           "name": "Antigravity",
           "icon": "assets/icons/antigravity.svg",
-          "capability": "AI-assisted coding for multi-file projects & workflow automation"
+          "capability": "AI-assisted coding for multi-file projects & workflow scripts"
         }
       ]
     },
@@ -418,7 +418,7 @@
         {
           "name": "Obsidian",
           "icon": "assets/icons/obsidian.svg",
-          "capability": "Graph-linked personal knowledge base & research synthesis"
+          "capability": "Linked personal notes & study outlines"
         },
         {
           "name": "IMSLP",
@@ -428,71 +428,71 @@
         {
           "name": "Krita",
           "icon": "assets/icons/krita.svg",
-          "capability": "Digital illustration, tonal shading & botanical realism"
+          "capability": "Digital sketching, shading studies & botanical drawing"
         },
         {
           "name": "DaVinci Resolve",
           "icon": "assets/icons/davinci-resolve.png",
-          "capability": "Video editing, color grading & mastering of performance recordings"
+          "capability": "Video editing & audio syncing for performance recordings"
         },
         {
           "name": "iNaturalist",
           "icon": "assets/icons/inaturalist.svg",
-          "capability": "Field botanical observation, plant taxonomy & species logging"
+          "capability": "Field plant observation & local species logging"
         }
       ]
     }
   ],
   "intellectual_pillars": [
     {
-      "pillar": "Pillar I: Formal Sciences & The Cosmos",
+      "pillar": "Math, Physics & Astronomy",
       "icon": "🌌",
-      "fields": "Formal Mathematics & Modal Logic, Theoretical Physics & Astrophysics, Analytical Chemistry",
-      "tagline": "From differential gravitational dynamics to Gödelian formal proofs."
+      "fields": "Calculus & Algebra Problem Solving · Classical Mechanics · Observational Astronomy",
+      "tagline": "Working through math derivations, physics problems, and how celestial motion works."
     },
     {
-      "pillar": "Pillar II: Biological Inquiry & Fine Craft",
+      "pillar": "Nature & Visual Art",
       "icon": "🌿",
-      "fields": "Systematic Botanical Science & Flora Neurobiology, Artisan Realism & Canvas Painting",
-      "tagline": "Empirical observation of natural structures and fine graphite realism."
+      "fields": "Plant Observation · Graphite Sketching · Acrylic Landscape Painting",
+      "tagline": "Looking closely at natural forms in the field and drawing them by hand on paper and canvas."
     },
     {
-      "pillar": "Pillar III: Sacred Hermeneutics & The Human Spirit",
+      "pillar": "Quranic Studies & Classical Arabic",
       "icon": "📜",
-      "fields": "Qur'an & Tafsir Hermeneutics, Islamic Theology (Kalam), Comparative Linguistics",
-      "tagline": "Classical Arabic morphology, ontological metaphysics, and polyglot semiotics."
+      "fields": "Tafsir Studies · Classical Islamic Thought (Kalam) · Unvocalized Arabic (Kitab Gundul)",
+      "tagline": "Reading classical Arabic texts carefully and comparing how scholars across centuries interpret them."
     },
     {
-      "pillar": "Pillar IV: Literature, Music & Agentic Systems",
+      "pillar": "Piano, Writing & Practical Code",
       "icon": "🎹",
-      "fields": "Classical Piano Virtuosity, Speculative Botanical Fiction & Travel Memoirs, AI & Agentic Architecture",
-      "tagline": "Romantic pianism, high-concept florilegium literature, and autonomous engineering."
+      "fields": "Classical Piano · Short Stories & Travel Essays · Python & AI Applications",
+      "tagline": "Practicing Romantic piano repertoire, writing reflective prose, and building practical tools in code."
     }
   ],
   "strategic_mastery": [
     {
       "id": "chess",
       "icon": "♟️",
-      "title": "Chess — Competitive Strategy",
-      "badge": "Campus & IAPI Champion",
-      "description": "Deep positional play, dynamic tactical foresight, and sharp opening theory.",
+      "title": "Chess: Competitive Strategy",
+      "badge": "IAIPI Campus Champion 2025",
+      "description": "Positional play, tactical calculation, and opening study. 1st Place winner at the 2025 IAIPI Bandung Campus Chess Tournament.",
       "repertoire": "Caro-Kann Defense · Queen's Gambit · Sicilian Najdorf Variation"
     },
     {
       "id": "geoguessr",
       "icon": "🌍",
-      "title": "GeoGuessr — Regional Topography",
+      "title": "GeoGuessr: Regional Topography",
       "badge": "European Meta Specialist",
-      "description": "High-accuracy regional deduction via architectural nuances, flora geography, utility infrastructure, and linguistic visual cues.",
-      "repertoire": "European Meta · Regional Topography · High-Accuracy Location Inference"
+      "description": "I pinpoint locations across Europe and beyond by reading road markings, utility poles, architecture, local plants, and language scripts.",
+      "repertoire": "European Meta · Regional Topography · Location Inference"
     },
     {
       "id": "rhythm",
       "icon": "⚡",
-      "title": "Rhythm Games — High-BPM Kinetic Reflexes",
-      "badge": "High-BPM Kinetic Reflexes",
-      "description": "Million Master in Cytus; elite multi-finger coordination across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!",
-      "repertoire": "Multi-finger kinetic speed directly powering virtuoso piano mechanics & rapid pattern recognition"
+      "title": "Rhythm Games: High-BPM Reflexes",
+      "badge": "High-BPM Coordination",
+      "description": "Million Master in Cytus, with multi-finger play across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!. That finger speed and independence carries directly into my classical piano practice.",
+      "repertoire": "Cytus · VOEZ · Deemo · Dynamix · BanG Dream! · osu!"
     }
   ]
 }

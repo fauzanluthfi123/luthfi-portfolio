@@ -356,18 +356,18 @@
       "category": "Operations, Office & Reporting",
       "tools": [
         {
-          "name": "Microsoft Excel",
-          "icon": "assets/icons/microsoft-excel.svg",
-          "capability": "Order reconciliation, VLOOKUP/IF, pivot tables & staff and moderation tracking"
+          "name": "Spreadsheet",
+          "icon": "assets/icons/spreadsheet.svg",
+          "capability": "Google Sheets & Microsoft Excel — data cleaning, Pivot Tables, XLOOKUP/IF, order reconciliation & staff tracking"
         },
         {
-          "name": "Microsoft Word",
-          "icon": "assets/icons/microsoft-word.svg",
-          "capability": "Rulebook amendments (81 pp.), SWOT reviews & conflict logs"
+          "name": "Microsoft Foundry",
+          "icon": "assets/icons/foundry.png",
+          "capability": "Microsoft Applied Skills certified — AI agent fundamentals & orchestration concepts"
         },
         {
-          "name": "MetaTrader",
-          "icon": "assets/icons/metatrader.png",
+          "name": "MetaTrader 4",
+          "icon": "assets/icons/metatrader4.png",
           "capability": "Daily market briefings, technical charting & price-level analysis (MT4)"
         },
         {
@@ -379,6 +379,11 @@
           "name": "Notion",
           "icon": "assets/icons/notion.png",
           "capability": "Daily journaling, personal notes & project databases"
+        },
+        {
+          "name": "Canva",
+          "icon": "assets/icons/canva.svg",
+          "capability": "Visual presentations, social graphics & structured reporting layouts"
         }
       ]
     },
@@ -401,9 +406,14 @@
           "capability": "Version control, public repositories & Vercel deployments"
         },
         {
-          "name": "Google AI Studio",
-          "icon": "assets/icons/google-ai-studio.png",
-          "capability": "Gemini API prototyping & prompt testing"
+          "name": "Kiro",
+          "icon": "assets/icons/kiro.svg",
+          "capability": "AI IDE for HTML/CSS/JS with live preview & Spec/Vibe-driven UI iteration"
+        },
+        {
+          "name": "HTML",
+          "icon": "assets/icons/html5.svg",
+          "capability": "Semantic page structure (RevoU Free Course), paired with practical CSS & JavaScript maintenance"
         },
         {
           "name": "Antigravity",
@@ -439,6 +449,11 @@
           "name": "iNaturalist",
           "icon": "assets/icons/inaturalist.svg",
           "capability": "Field plant observation & local species logging"
+        },
+        {
+          "name": "MyHermit",
+          "icon": "assets/icons/myhermit.svg",
+          "capability": "Serialized fiction, highland travel memoirs & independent literature publishing"
         }
       ]
     }

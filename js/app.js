@@ -460,6 +460,7 @@ function linkActionHtml(key, url, ctx) {
     return `<a href="${escHtml(url)}" class="${base} ${kind}" data-scroll-to="${escHtml(url)}">${escHtml(formatLinkLabel(key))}</a>`;
   }
   const label = (k === 'charters') ? 'Penal Matrix ↗'
+    : (k === 'live' && String(url).includes('docs.google.com/spreadsheets')) ? 'Open Google Sheet ↗'
     : (k === 'live' && ctx === 'card') ? null   // resolved by caller (Live Site / Executive Charter)
     : formatLinkLabel(key);
   return `<a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" class="${base} ${kind}">${escHtml(label === null ? 'Live Site ↗' : label)}</a>`;
@@ -519,6 +520,54 @@ function wireActionButtons(root) {
       selectAtelierPlate(el);
     });
   });
+
+  // Embedded Modal Video Player: Acoustic Sovereignty + Reel Switcher Pills
+  const modalVideo = root.querySelector('#modal-showcase-video');
+  if (modalVideo) {
+    const enforceModalVideoAudioSovereignty = () => {
+      if (typeof pauseSalonPiece === 'function' && typeof _salonIsPlaying !== 'undefined' && _salonIsPlaying) {
+        pauseSalonPiece();
+      }
+      if (typeof setTheaterSoundState === 'function' && typeof _theaterSoundUnmuted !== 'undefined' && _theaterSoundUnmuted) {
+        setTheaterSoundState(false);
+      }
+      const bgTheaterVideo = document.getElementById('strategic-video-player');
+      if (bgTheaterVideo && !bgTheaterVideo.paused) {
+        try { bgTheaterVideo.pause(); } catch (_) {}
+      }
+    };
+
+    modalVideo.addEventListener('play', enforceModalVideoAudioSovereignty);
+
+    root.querySelectorAll('[data-modal-video-src]').forEach(pill => {
+      pill.addEventListener('click', ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const nextSrc = pill.dataset.modalVideoSrc;
+        if (!nextSrc) return;
+
+        root.querySelectorAll('[data-modal-video-src]').forEach(b => {
+          const isCurrent = b === pill;
+          b.classList.toggle('is-active', isCurrent);
+          b.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        });
+
+        const captionEl = root.querySelector('#modal-video-caption');
+        if (captionEl) captionEl.textContent = pill.dataset.modalVideoCaption || '';
+
+        enforceModalVideoAudioSovereignty();
+        if (modalVideo.getAttribute('src') !== nextSrc) {
+          modalVideo.pause();
+          modalVideo.setAttribute('src', nextSrc);
+          modalVideo.load();
+        } else {
+          try { modalVideo.currentTime = 0; } catch (_) {}
+        }
+        const p = modalVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      });
+    });
+  }
 }
 
 /**
@@ -670,6 +719,74 @@ function buildReadingRoomHtml(room) {
     </div>`;
 }
 
+/* ── Canonical Tools Ecosystem Icon Registry for Works Cards & Modals ── */
+const TOOL_ICON_MAP = {
+  'Spreadsheet':             'assets/icons/spreadsheet.svg',
+  'Microsoft Foundry':       'assets/icons/foundry.png',
+  'MetaTrader 4':            'assets/icons/metatrader4.png',
+  'Clockify':                'assets/icons/clockify.png',
+  'Notion':                  'assets/icons/notion.png',
+  'Canva':                   'assets/icons/canva.svg',
+  'Python':                  'assets/icons/python-seeklogo.png',
+  'Python (NumPy / pandas)': 'assets/icons/python-seeklogo.png',
+  'VS Code':                 'assets/icons/visual-studio-code.png',
+  'Git / GitHub':            'assets/icons/github.svg',
+  'Kiro':                    'assets/icons/kiro.svg',
+  'HTML':                    'assets/icons/html5.svg',
+  'Antigravity':             'assets/icons/antigravity.svg',
+  'Obsidian':                'assets/icons/obsidian.svg',
+  'IMSLP':                   'assets/icons/imslp.svg',
+  'Krita':                   'assets/icons/krita.svg',
+  'DaVinci Resolve':         'assets/icons/davinci-resolve.png',
+  'iNaturalist':             'assets/icons/inaturalist.svg',
+  'MyHermit':                'assets/icons/myhermit.svg',
+};
+
+/**
+ * resolveToolIcon - looks up a tool's miniature icon path from profile.json or TOOL_ICON_MAP.
+ * @param {string} toolName
+ * @returns {string}
+ */
+function resolveToolIcon(toolName) {
+  const name = String(toolName || '').trim();
+  if (!name) return '';
+  if (TOOL_ICON_MAP[name]) return TOOL_ICON_MAP[name];
+  const groups = (window.PROFILE_DATA && Array.isArray(window.PROFILE_DATA.tools_ecosystem))
+    ? window.PROFILE_DATA.tools_ecosystem
+    : [];
+  for (const g of groups) {
+    const found = (g.tools || []).find(t => t.name && t.name.toLowerCase() === name.toLowerCase());
+    if (found && found.icon) return found.icon;
+  }
+  const ciKey = Object.keys(TOOL_ICON_MAP).find(k => k.toLowerCase() === name.toLowerCase());
+  return ciKey ? TOOL_ICON_MAP[ciKey] : '';
+}
+
+/**
+ * buildToolMarksHtml - renders a refined "Tools:" badge/pill row with miniature icons.
+ * @param {Array<string>} tools
+ * @param {'card'|'modal'} variant
+ * @returns {string}
+ */
+function buildToolMarksHtml(tools, variant = 'card') {
+  if (!Array.isArray(tools) || !tools.length) return '';
+  const pills = tools.map(raw => {
+    const label = String(raw || '').trim();
+    if (!label) return '';
+    const iconPath = resolveToolIcon(label);
+    const iconHtml = iconPath
+      ? `<img src="${escHtml(encodeURI(iconPath))}" alt="" class="work-tool-icon" loading="lazy" />`
+      : '';
+    return `<span class="work-tool-pill">${iconHtml}<span class="work-tool-name">${escHtml(label)}</span></span>`;
+  }).filter(Boolean).join('');
+  if (!pills) return '';
+  return `
+    <div class="work-tools-row work-tools-${variant}" aria-label="Tools used">
+      <span class="work-tools-label">Tools:</span>
+      <div class="work-tools-pills">${pills}</div>
+    </div>`;
+}
+
 /**
  * buildWorkCard - creates a DOM element for a single work entry.
  * @param {Object} work  A works.json entry.
@@ -689,6 +806,9 @@ function buildWorkCard(work) {
   const tagsHtml = Array.isArray(work.tags)
     ? work.tags.map(t => `<span class="card-tag">${escHtml(t)}</span>`).join('')
     : '';
+
+  // Build Tools Ecosystem pill row
+  const toolsHtml = buildToolMarksHtml(work.tools, 'card');
 
   // Subtitle line: composer / genre / field / medium - use whatever is present
   const subtitle = work.composer || work.genre || work.field || work.medium
@@ -710,7 +830,10 @@ function buildWorkCard(work) {
   // Direct action buttons (Hermit, Wattpad Catalog, Blogspot standby, YouTube, Acoustic Lounge, Live, Repo)
   let cardActions = '';
   if (work.links && typeof work.links === 'object') {
-    const liveLabel = (work.type === 'case-study') ? 'Executive Charter ↗' : 'Live Site ↗';
+    const isSheet = work.links.live && String(work.links.live).includes('docs.google.com/spreadsheets');
+    const liveLabel = (work.type === 'case-study')
+      ? 'Executive Charter ↗'
+      : (isSheet ? 'Live Sheet ↗' : 'Live Site ↗');
     const btns = CARD_LINK_KEYS
       .filter(k => work.links[k])
       .map(k => (k === 'live')
@@ -718,6 +841,8 @@ function buildWorkCard(work) {
         : linkActionHtml(k, work.links[k], 'card'))
       .join('');
     if (btns) cardActions = `<div class="card-direct-actions">${btns}</div>`;
+  } else if (Array.isArray(work.videos) && work.videos.length) {
+    cardActions = `<div class="card-direct-actions"><span class="btn-card-action btn-live">Watch ${work.videos.length} Reels ▶</span></div>`;
   }
 
   card.innerHTML = `
@@ -726,7 +851,8 @@ function buildWorkCard(work) {
     <div class="card-body">
       <h3 class="card-title">${escHtml(work.title || 'Untitled')}</h3>
       ${subtitle ? `<p class="card-subtitle">${escHtml(subtitle)}</p>` : ''}
-      <div class="card-tags">${tagsHtml}</div>
+      ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
+      ${toolsHtml}
       <div class="card-footer-row">
         <span class="card-status ${statusClass}">${escHtml(statusLabel)}</span>
         ${cardActions}
@@ -1046,6 +1172,26 @@ function openModal(work) {
 }
 
 /**
+ * teardownModalMedia - pauses and resets any HTML5 video/audio inside #modal-content
+ * so closing or switching a modal never leaks audio streams in the background.
+ * @param {boolean} [unload=false]
+ */
+function teardownModalMedia(unload = false) {
+  const contentEl = document.getElementById('modal-content');
+  if (!contentEl) return;
+  contentEl.querySelectorAll('video, audio').forEach(media => {
+    try { media.pause(); } catch (_) {}
+    try { media.currentTime = 0; } catch (_) {}
+    if (unload) {
+      try {
+        media.removeAttribute('src');
+        media.load();
+      } catch (_) {}
+    }
+  });
+}
+
+/**
  * switchModalWork - swaps the open modal to another work in place (Fine Art atelier quick-switch).
  * @param {string} id  works.json id
  */
@@ -1053,6 +1199,7 @@ function switchModalWork(id) {
   const work = (window.WORKS_DATA || []).find(w => w.id === id);
   const contentEl = document.getElementById('modal-content');
   if (!work || !contentEl) return;
+  teardownModalMedia(true);
   _modalWork = work;
   contentEl.innerHTML = buildModalHTML(work);
   wireActionButtons(contentEl);
@@ -1068,11 +1215,14 @@ function switchModalWork(id) {
 function closeModal() {
   const overlay = document.getElementById('modal-overlay');
   if (!overlay || !_modalWork || overlay.classList.contains('closing')) return; // already closed / folding
+  // Immediately pause & reset any playing modal video before the fold animation starts
+  teardownModalMedia(false);
   // Re-measure at close time against the settled panel, then fold back into the originating card
   setModalOriginVector(_modalWork, true);
   overlay.classList.add('closing');
   clearTimeout(_modalCloseTimer);
   _modalCloseTimer = setTimeout(() => {
+    teardownModalMedia(true);
     overlay.classList.remove('active', 'visible', 'open', 'closing');
     document.body.classList.remove('modal-open');
     _modalWork = null;
@@ -1147,11 +1297,42 @@ function buildModalHTML(work) {
   const tagsHtml    = Array.isArray(work.tags)
     ? work.tags.map(t => `<span class="modal-tag">${escHtml(t)}</span>`).join('')
     : '';
+  const toolsHtml   = buildToolMarksHtml(work.tools, 'modal');
 
   // Build type-specific content block
   let typeSpecificHtml = '';
 
-  if (work.type === 'art') {
+  if (Array.isArray(work.videos) && work.videos.length) {
+    const firstVid = work.videos[0];
+    const pillsHtml = work.videos.map((v, idx) => `
+      <button
+        type="button"
+        class="modal-video-pill${idx === 0 ? ' is-active' : ''}"
+        role="tab"
+        aria-selected="${idx === 0 ? 'true' : 'false'}"
+        data-modal-video-src="${escHtml(encodeURI(v.src))}"
+        data-modal-video-caption="${escHtml(v.caption || '')}"
+      >${escHtml(v.label || `Reel ${idx + 1}`)}</button>`).join('');
+    typeSpecificHtml = `
+      <div class="modal-video-showcase">
+        <div class="modal-video-header">
+          <span class="modal-video-kicker">LOCAL SHOWCASE REELS · SELECT A DISCIPLINE</span>
+          <div class="modal-video-switcher" role="tablist" aria-label="Showcase video reels">${pillsHtml}
+          </div>
+        </div>
+        <div class="modal-video-stage">
+          <video
+            id="modal-showcase-video"
+            class="modal-showcase-video"
+            src="${escHtml(encodeURI(firstVid.src))}"
+            controls
+            playsinline
+            preload="metadata"
+          >Your browser does not support HTML5 video playback.</video>
+        </div>
+        <p class="modal-video-caption" id="modal-video-caption">${escHtml(firstVid.caption || '')}</p>
+      </div>`;
+  } else if (work.type === 'art') {
     const artId  = work.id || slugify(work.title || '');
     const plates = (Array.isArray(work.plates) && work.plates.length)
       ? work.plates
@@ -1248,6 +1429,7 @@ function buildModalHTML(work) {
     </div>
     <h2 class="modal-title">${escHtml(work.title || 'Untitled')}</h2>
     ${tagsHtml ? `<div class="modal-tags">${tagsHtml}</div>` : ''}
+    ${toolsHtml}
     ${descriptionSrc ? `<p class="modal-description">${escHtml(descriptionSrc)}</p>` : ''}
     ${typeSpecificHtml}
     ${linksHtml}
@@ -1746,7 +1928,8 @@ function initScrollAnimations() {
     });
   }, { threshold: 0.05 });
 
-  // Observe all current .reveal elements (and newly injected ones)
+  // Observe all current .reveal elements (and newly injected ones). IntersectionObserver ignores
+  // repeat observe() calls on the same node, so this is safe to run any number of times.
   const observeReveals = () => {
     document.querySelectorAll('.reveal:not(.revealed)').forEach(el => {
       revealObserver.observe(el);
@@ -1755,17 +1938,36 @@ function initScrollAnimations() {
 
   observeReveals();
 
-  // Re-run after short delay to pick up dynamically injected .reveal nodes
-  setTimeout(observeReveals, 300);
-  setTimeout(observeReveals, 800);
+  // Pick up .reveal nodes injected later by the data renderers (works, certificates, honors ...)
+  // without polling: one coalesced rAF per mutation burst.
+  if ('MutationObserver' in window) {
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; observeReveals(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  } else {
+    setTimeout(observeReveals, 300);
+    setTimeout(observeReveals, 800);
+  }
 
-  // Safety fallback: ensure no element remains permanently invisible
-  setTimeout(() => {
+  // Safety net: reveal ONLY what is already on screen (or scrolled past) so nothing is ever stuck
+  // invisible. The old fallback flipped every .reveal on the page at t=1.2s, which both killed the
+  // scroll-reveal and forced one giant style/layer pass mid-load.
+  const flushVisible = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
     document.querySelectorAll('.reveal:not(.revealed)').forEach(el => {
-      el.classList.add('visible', 'revealed');
-      settle(el);
+      const r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) {
+        el.classList.add('visible', 'revealed');
+        settle(el);
+        revealObserver.unobserve(el);
+      }
     });
-  }, 1200);
+  };
+  setTimeout(flushVisible, 1200);
+  setTimeout(flushVisible, 2600);
 }
 
 /* ============================================================
@@ -2222,9 +2424,13 @@ function playSalonPiece() {
     return;
   }
 
-  // Acoustic sovereignty: pause/mute Strategic Theater if unmuted so streams never collide
+  // Acoustic sovereignty: pause/mute Strategic Theater and any Modal Video so streams never collide
   if (typeof _theaterSoundUnmuted !== 'undefined' && _theaterSoundUnmuted && typeof setTheaterSoundState === 'function') {
     setTheaterSoundState(false);
+  }
+  const activeModalVid = document.getElementById('modal-showcase-video');
+  if (activeModalVid && !activeModalVid.paused) {
+    try { activeModalVid.pause(); } catch (_) {}
   }
 
   _salonIsPlaying = true;
@@ -2824,8 +3030,16 @@ const THEATER_STANDBY_MSG = 'Match Telemetry & Analysis Reel currently in post-p
 function showTheaterPoster() {
   const video  = document.getElementById('strategic-video-player');
   const poster = document.getElementById('theater-standby-poster');
-  if (video) { try { video.pause(); } catch (e) { /* noop */ } video.style.display = 'none'; }
-  if (poster) poster.style.display = 'flex';
+  if (video) { try { video.pause(); } catch (e) { /* noop */ } video.classList.remove('is-ready'); video.style.display = 'none'; }
+  if (poster) { clearTimeout(poster._hideT); poster.style.opacity = ''; poster.style.display = 'flex'; }
+}
+
+/** hideTheaterPoster - fades the poster out over the playing video (no black frame between the two). */
+function hideTheaterPoster(poster) {
+  if (!poster) return;
+  clearTimeout(poster._hideT);
+  poster.style.opacity = '0';
+  poster._hideT = setTimeout(() => { poster.style.display = 'none'; poster.style.opacity = ''; }, 360);
 }
 
 /** setTheaterSoundState - single source of truth for the Soundstage toggle (all 4 states). */
@@ -2860,41 +3074,55 @@ async function loadAndPlayTheaterVideo(src, { muted = true } = {}) {
   video.playsInline = true;
   video.muted = muted;
   if (video.getAttribute('src') !== src) {
+    video.classList.remove('is-ready');
     video.src = src;
     video.load();
   }
+  // The poster stays on top until the first frame is actually playing, then crossfades out.
   video.style.display = 'block';
-  if (poster) poster.style.display = 'none';
 
+  const reveal = () => { video.classList.add('is-ready'); hideTheaterPoster(poster); };
   try {
     await video.play();
+    reveal();
     return true;
   } catch (err) {
     if (!muted) {
       // Browser blocked unmuted playback: retry muted and reflect it in the toggle
       setTheaterSoundState(false);
-      try { await video.play(); return true; } catch (err2) { /* fall through */ }
+      try { await video.play(); reveal(); return true; } catch (err2) { /* fall through */ }
     }
     showTheaterPoster();
     return false;
   }
 }
 
-/** playEchoVideos - drives the frosted accordion echo only for published footage. */
-function syncTheaterEchoes(activeId) {
-  document.querySelectorAll('.theater-accordion-item').forEach(item => {
-    const echo = item.querySelector('.theater-video-echo');
-    if (!echo) return;
-    const src = echo.dataset.src;
-    if (item.dataset.id === activeId && src && THEATER_PUBLISHED_VIDEOS.has(src)) {
-      if (echo.getAttribute('src') !== src) echo.src = src;
-      echo.style.display = '';
-      const p = echo.play(); if (p && p.catch) p.catch(() => { echo.style.display = 'none'; });
-    } else {
-      try { echo.pause(); } catch (e) { /* noop */ }
-      echo.style.display = 'none';
+/**
+ * stabilizeTheaterScroll - keeps the page from jumping while the accordion animates.
+ *  1. Browser scroll anchoring is switched off for the transition: it used to latch onto an accordion
+ *     bar and "correct" the scroll position by the collapsing sibling's height, yanking the 16:9 stage.
+ *  2. In the single-column (tablet / mobile) layout the tapped bar is pinned to its viewport position
+ *     frame by frame, so a previous bar collapsing above it never slides the tap target away.
+ *     (Only layout-driven movement is compensated, so a user scroll during the 0.6s is never fought.)
+ */
+function stabilizeTheaterScroll(anchorEl, duration = 640) {
+  const root = document.documentElement;
+  root.style.overflowAnchor = 'none';
+  cancelAnimationFrame(stabilizeTheaterScroll._raf);
+  const pin = anchorEl && window.matchMedia('(max-width: 960px)').matches;
+  let prevDoc = pin ? anchorEl.getBoundingClientRect().top + window.scrollY : 0;
+  const t0 = performance.now();
+  const tick = now => {
+    if (pin) {
+      const docTop = anchorEl.getBoundingClientRect().top + window.scrollY;
+      const d = docTop - prevDoc;
+      if (Math.abs(d) > 0.5) window.scrollBy({ top: d, left: 0, behavior: 'instant' });
+      prevDoc = docTop;
     }
-  });
+    if (now - t0 < duration) stabilizeTheaterScroll._raf = requestAnimationFrame(tick);
+    else root.style.overflowAnchor = '';
+  };
+  stabilizeTheaterScroll._raf = requestAnimationFrame(tick);
 }
 
 /**
@@ -2904,6 +3132,7 @@ function syncTheaterEchoes(activeId) {
 function selectStrategicDiscipline(id) {
   const requested = STRATEGIC_DISCIPLINES[id];
   if (!requested) return;
+  stabilizeTheaterScroll(document.querySelector(`.theater-tab-btn[data-id="${id}"]`));
   const targetId = (id !== 'overture' && id === _activeStrategicId) ? 'overture' : id;
   const data = STRATEGIC_DISCIPLINES[targetId];
   _activeStrategicId = targetId;
@@ -2933,7 +3162,6 @@ function selectStrategicDiscipline(id) {
   } else {
     setTheaterSoundState(false);
   }
-  syncTheaterEchoes(targetId);
 
   // 3. Under-video metadata box
   const repBox   = document.getElementById('theater-repertoire-box');
@@ -3059,80 +3287,110 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else initStrategicTheater();
 
 /* ============================================================
-   CONTACT FORM HANDLER (FORMSPREE + GRACEFUL MAILTO FALLBACK)
+   CONTACT FORM HANDLER (FORMSUBMIT.CO AJAX + NETWORK MAILTO FALLBACK)
    ============================================================ */
-// Replace with your Formspree form ID (e.g. "xabcd123") to activate direct inbox delivery.
-const FORMSPREE_FORM_ID = 'REPLACE_WITH_FORMSPREE_ID';
+const FORMSUBMIT_AJAX_ENDPOINT = 'https://formsubmit.co/ajax/luthfifauzan353@gmail.com';
 
 async function handleDiplomaticDispatch(e) {
   if (e) e.preventDefault();
-  const form = document.getElementById('diplomatic-dispatch-form');
-  const btn = document.getElementById('dispatch-submit-btn');
-  const textEl = document.getElementById('dispatch-submit-text');
+  const form     = document.getElementById('diplomatic-dispatch-form');
+  const btn      = document.getElementById('dispatch-submit-btn');
+  const textEl   = document.getElementById('dispatch-submit-text');
   const statusEl = document.getElementById('dispatch-status-msg');
-  const nameEl = document.getElementById('dispatch-name');
-  const emailEl = document.getElementById('dispatch-email');
+  const nameEl   = document.getElementById('dispatch-name');
+  const emailEl  = document.getElementById('dispatch-email');
   const domainEl = document.getElementById('dispatch-domain');
-  const msgEl = document.getElementById('dispatch-message');
+  const msgEl    = document.getElementById('dispatch-message');
+  const honeyEl  = document.getElementById('dispatch-honey');
 
-  const name = nameEl ? nameEl.value.trim() : '';
-  const email = emailEl ? emailEl.value.trim() : '';
+  const name   = nameEl   ? nameEl.value.trim()   : '';
+  const email  = emailEl  ? emailEl.value.trim()  : '';
   const domain = domainEl ? domainEl.value.trim() : 'Portfolio Inquiry';
-  const msg = msgEl ? msgEl.value.trim() : '';
+  const msg    = msgEl    ? msgEl.value.trim()    : '';
+  const honey  = honeyEl  ? honeyEl.value         : '';
 
-  if (FORMSPREE_FORM_ID && FORMSPREE_FORM_ID !== 'REPLACE_WITH_FORMSPREE_ID') {
-    if (btn) btn.disabled = true;
-    if (textEl) textEl.textContent = 'Sending...';
-    if (statusEl) statusEl.textContent = '';
-
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          subject: domain,
-          message: msg,
-          _subject: `[Portfolio] ${domain} - ${name}`
-        })
-      });
-
-      if (!res.ok) throw new Error('Formspree response error');
-
-      if (textEl) textEl.textContent = 'Message Sent ✓';
-      if (statusEl) statusEl.textContent = 'Thank you. Your message has been delivered.';
-      if (form) form.reset();
-
-      setTimeout(() => {
-        if (textEl) textEl.textContent = 'Send Message';
-        if (btn) btn.disabled = false;
-      }, 3200);
-    } catch (err) {
-      if (textEl) textEl.textContent = 'Send Message';
-      if (btn) btn.disabled = false;
-      if (statusEl) {
-        statusEl.textContent = 'Could not send right now. Please email luthfifauzan353@gmail.com directly.';
-      }
-    }
+  // Spam honeypot check: silently ignore automated bot fills
+  if (honey) {
+    if (form) form.reset();
     return;
   }
 
+  if (btn) btn.disabled = true;
+  if (textEl) textEl.textContent = 'Sending...';
   if (statusEl) {
-    statusEl.textContent = 'Direct inbox activates once Formspree Form ID is connected; opening your email client as fallback.';
+    statusEl.removeAttribute('data-state');
+    statusEl.textContent = 'Sending...';
   }
-  if (textEl) textEl.textContent = 'Opening Email Client...';
 
-  const subject = encodeURIComponent(`[Portfolio] ${domain} - ${name}`);
-  const body = encodeURIComponent(`From: ${name}${email ? ` (${email})` : ''}\nSubject: ${domain}\n\n${msg}`);
-  window.location.href = `mailto:luthfifauzan353@gmail.com?subject=${subject}&body=${body}`;
+  const formattedSubject = `[Portfolio] ${domain} - ${name}`;
 
-  setTimeout(() => {
+  let res;
+  try {
+    res = await fetch(FORMSUBMIT_AJAX_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        _replyto: email,
+        _subject: formattedSubject,
+        message: msg,
+        _honey: honey,
+        _template: 'table'
+      })
+    });
+  } catch (networkErr) {
+    // Network request failed: show error state and fall back to mailto:
+    if (statusEl) {
+      statusEl.setAttribute('data-state', 'error');
+      statusEl.textContent = 'Network unreachable — opening your email client as fallback.';
+    }
+    if (textEl) textEl.textContent = 'Opening Email Client...';
+
+    const subjectEnc = encodeURIComponent(formattedSubject);
+    const bodyEnc = encodeURIComponent(`From: ${name}${email ? ` (${email})` : ''}\nSubject: ${domain}\n\n${msg}`);
+    window.location.href = `mailto:luthfifauzan353@gmail.com?subject=${subjectEnc}&body=${bodyEnc}`;
+
+    setTimeout(() => {
+      if (textEl) textEl.textContent = 'Send Message';
+      if (btn) btn.disabled = false;
+    }, 2800);
+    return;
+  }
+
+  let payload = {};
+  try {
+    payload = await res.json();
+  } catch (_) {
+    payload = {};
+  }
+
+  const isSuccess = res.ok && payload.success !== false && payload.success !== 'false';
+  if (isSuccess) {
+    if (textEl) textEl.textContent = 'Message Sent ✓';
+    if (statusEl) {
+      statusEl.setAttribute('data-state', 'success');
+      statusEl.textContent = "Message sent directly to Luthfi's inbox!";
+    }
+    if (form) form.reset();
+
+    setTimeout(() => {
+      if (textEl) textEl.textContent = 'Send Message';
+      if (btn) btn.disabled = false;
+    }, 3400);
+  } else {
     if (textEl) textEl.textContent = 'Send Message';
-  }, 2600);
+    if (btn) btn.disabled = false;
+    if (statusEl) {
+      statusEl.setAttribute('data-state', 'error');
+      statusEl.textContent = (payload && payload.message)
+        ? String(payload.message)
+        : 'Could not send message right now. Please email luthfifauzan353@gmail.com directly.';
+    }
+  }
 }
 window.handleDiplomaticDispatch = handleDiplomaticDispatch;
 
@@ -3169,8 +3427,10 @@ window.handleDiplomaticDispatch = handleDiplomaticDispatch;
   let mouseX = 0, mouseY = 0;
   let trailX = 0, trailY = 0;
   let hasMoved = false;
+  let rafId = 0;
 
   const heroDeco = document.querySelector('.hero-deco');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Hybrid / touchscreen guardrail: any touch hides the cursor so it never freezes at a tap point.
   document.addEventListener('touchstart', () => {
@@ -3187,8 +3447,6 @@ window.handleDiplomaticDispatch = handleDiplomaticDispatch;
     }
     mouseX = e.clientX;
     mouseY = e.clientY;
-    cursor.style.left = mouseX + 'px';
-    cursor.style.top = mouseY + 'px';
 
     if (!hasMoved) {
       hasMoved = true;
@@ -3198,22 +3456,31 @@ window.handleDiplomaticDispatch = handleDiplomaticDispatch;
       trail.style.opacity = '1';
     }
 
-    // Phase 2: Subtle 2.5D Optical Parallax Tilt on Hero Botanical Watermark
-    if (heroDeco && window.scrollY < window.innerHeight) {
+    startLoop();
+  }, { passive: true });
+
+  // Single rAF loop that only runs while the pointer or the trail is actually moving, and writes
+  // transform: translate3d() (compositor) instead of left/top (layout) - zero layout per frame.
+  function frame() {
+    trailX += (mouseX - trailX) * 0.18;
+    trailY += (mouseY - trailY) * 0.18;
+    cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+    trail.style.transform = `translate3d(${trailX}px, ${trailY}px, 0)`;
+
+    // Phase 2: Subtle 2.5D Optical Parallax Tilt on Hero Botanical Watermark (batched with the cursor,
+    // skipped for reduced-motion users and once the hero is scrolled away)
+    if (heroDeco && !reducedMotion.matches && window.scrollY < window.innerHeight) {
       const nx = (mouseX / window.innerWidth) - 0.5;
       const ny = (mouseY / window.innerHeight) - 0.5;
       heroDeco.style.transform = `translate(calc(-50% + ${nx * -16}px), calc(-50% + ${ny * -16}px)) rotateX(${ny * -4}deg) rotateY(${nx * 4}deg)`;
     }
-  });
-
-  function animateTrail() {
-    trailX += (mouseX - trailX) * 0.15;
-    trailY += (mouseY - trailY) * 0.15;
-    trail.style.left = trailX + 'px';
-    trail.style.top = trailY + 'px';
-    requestAnimationFrame(animateTrail);
+    if (Math.abs(mouseX - trailX) > 0.1 || Math.abs(mouseY - trailY) > 0.1) {
+      rafId = requestAnimationFrame(frame);
+    } else {
+      rafId = 0;
+    }
   }
-  requestAnimationFrame(animateTrail);
+  function startLoop() { if (!rafId) rafId = requestAnimationFrame(frame); }
 
   const interactiveSelectors = 'a, button, [role="button"], input, textarea, select, .nav-link, .work-card, .tool-dock-item, .theater-tab-btn, .filter-btn, .social-pill, .pillar-card, .companion-card';
   document.addEventListener('mouseover', (e) => {

@@ -37,7 +37,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=5.0.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b10'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23c9a84c'%3ELF%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css?v=5.3.0" />
 </head>
 <body>
 
@@ -227,11 +228,98 @@
         </div>
 
         <div class="about-cta">
-          <a href="#credentials" class="btn-ghost btn-sm">View Credentials</a>
-          <a href="portfolio-dossier/" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">View Portfolio</a>
-          <a href="assets/cv/CV%20Luthfi%20Fauzan.pdf?v=5.0.0" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">View CV</a>
+          <a href="#credentials" class="btn-ghost btn-sm">View Credentials ↓</a>
         </div>
-        <p class="about-cta-note">Note: 'View Portfolio' opens my standalone HTML dossier portfolio, separate from this interactive website.</p>
+      </div>
+
+      <!-- Crunchyroll-Style Role Portfolio & CV Spotlight Carousel -->
+      <div class="role-spotlight-wrapper reveal" id="role-spotlight-wrapper">
+        <div
+          class="role-spotlight"
+          id="role-spotlight"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Role Portfolio and CV Spotlight"
+          tabindex="0"
+        >
+          <div class="role-spotlight-stage" id="role-spotlight-stage">
+            <!-- Initial SSR slide (Operations & Administration); JS hydrates all 6 tracks -->
+            <article class="role-spotlight-slide is-active" data-track-slug="ops-admin" data-theme="ops-admin">
+              <div class="spotlight-backdrop" aria-hidden="true">
+                <div class="spotlight-backdrop-glow"></div>
+                <div class="spotlight-preview-frame is-live-dossier">
+                  <div class="spotlight-preview-topbar">
+                    <span class="spotlight-preview-badge is-live"><span class="spotlight-badge-dot"></span>LIVE DOSSIER · 10 SLIDES</span>
+                    <span class="spotlight-preview-format">16:9 HTML &amp; PDF</span>
+                  </div>
+                  <div class="spotlight-preview-header">
+                    <span class="spotlight-preview-kicker">LUTHFI FAUZAN · STANDALONE PORTFOLIO</span>
+                    <h4 class="spotlight-preview-heading">Operations &amp; Administration Dossier</h4>
+                  </div>
+                  <div class="spotlight-preview-metrics">
+                    <div class="spotlight-metric-item">
+                      <span class="spotlight-metric-val">40,000+ Members</span>
+                      <span class="spotlight-metric-lbl">16 Staff · 81-Page Rulebook Upkeep</span>
+                    </div>
+                    <div class="spotlight-metric-item">
+                      <span class="spotlight-metric-val">50-100 / Day</span>
+                      <span class="spotlight-metric-lbl">MS Excel Order &amp; Physical Stock Match</span>
+                    </div>
+                    <div class="spotlight-metric-item">
+                      <span class="spotlight-metric-val">0.0005s + 20/20</span>
+                      <span class="spotlight-metric-lbl">Python CSV Cleaner &amp; Pytest Suite</span>
+                    </div>
+                  </div>
+                  <div class="spotlight-preview-slides-strip">
+                    <span>01 Cover</span>
+                    <span>03 Caveine SOP</span>
+                    <span>04 Jamil &amp; J&amp;T</span>
+                    <span>06 Python CSV</span>
+                    <span>09 7 Certs</span>
+                  </div>
+                </div>
+              </div>
+              <div class="spotlight-scrim" aria-hidden="true"></div>
+              <div class="spotlight-content">
+                <span class="spotlight-kicker">ROLE DOSSIER &amp; CV · TRACK 01 / 06</span>
+                <h3 class="spotlight-title">Operations &amp; Administration</h3>
+                <p class="spotlight-meta">10-Slide Dossier · PDF &amp; HTML · Excel, SOPs, 40k+ Ops</p>
+                <p class="spotlight-pitch">I run daily operations for a 40,000+ member community and its 16-person staff team. I keep the 81-page rulebook current, and I checked 50-100 garment orders a day in MS Excel against physical stock.</p>
+                <div class="spotlight-actions">
+                  <a href="portfolio-dossier/" target="_blank" rel="noopener noreferrer" class="spotlight-btn spotlight-btn-primary">Open Portfolio ↗</a>
+                  <a href="assets/cv/cv-luthfi-fauzan-ops-admin.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-btn spotlight-btn-cv">View CV ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button
+            type="button"
+            class="role-spotlight-chevron role-spotlight-prev"
+            id="role-spotlight-prev"
+            aria-label="Previous role track"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button
+            type="button"
+            class="role-spotlight-chevron role-spotlight-next"
+            id="role-spotlight-next"
+            aria-label="Next role track"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="role-spotlight-footer">
+            <div
+              class="role-spotlight-pills"
+              id="role-spotlight-pills"
+              role="tablist"
+              aria-label="Role portfolio tracks"
+            ></div>
+            <span class="role-spotlight-caption" id="role-spotlight-caption">Standalone role dossiers &amp; tailored CVs</span>
+          </div>
+        </div>
       </div>
 
       <!-- Languages Subsection -->
@@ -298,7 +386,7 @@
                   <img src="assets/icons/spreadsheet.svg" alt="Spreadsheet" class="tool-brand-img" loading="lazy" />
                 </div>
                 <h4 class="tool-name">Spreadsheet</h4>
-                <p class="tool-capability">Google Sheets &amp; Microsoft Excel — data cleaning, Pivot Tables, XLOOKUP/IF, order reconciliation &amp; staff tracking</p>
+                <p class="tool-capability">Google Sheets &amp; Microsoft Excel: data cleaning, Pivot Tables, XLOOKUP/IF, order reconciliation &amp; staff tracking</p>
               </div>
             </div>
             <div class="tool-dock-item" tabindex="0">
@@ -307,7 +395,7 @@
                   <img src="assets/icons/foundry.png" alt="Microsoft Foundry" class="tool-brand-img" loading="lazy" />
                 </div>
                 <h4 class="tool-name">Microsoft Foundry</h4>
-                <p class="tool-capability">Microsoft Applied Skills certified — AI agent fundamentals &amp; orchestration concepts</p>
+                <p class="tool-capability">Microsoft Applied Skills certified: AI agent fundamentals &amp; workflow concepts</p>
               </div>
             </div>
             <div class="tool-dock-item" tabindex="0">
@@ -337,13 +425,13 @@
                 <p class="tool-capability">Daily journaling, personal notes &amp; project databases</p>
               </div>
             </div>
-            <div class="tool-dock-item" tabindex="0">
+            <div class="tool-dock-item" tabindex="0" data-tool-url="https://lookerstudio.google.com/">
               <div class="tool-popover">
                 <div class="tool-icon-frame">
-                  <img src="assets/icons/canva.svg" alt="Canva" class="tool-brand-img" loading="lazy" />
+                  <img src="assets/icons/looker-studio.svg" alt="Looker Studio" class="tool-brand-img" loading="lazy" />
                 </div>
-                <h4 class="tool-name">Canva</h4>
-                <p class="tool-capability">Visual presentations, social graphics &amp; structured reporting layouts</p>
+                <h4 class="tool-name">Looker Studio</h4>
+                <p class="tool-capability">Dashboard I built on top of my cleaned Netflix Google Sheet</p>
               </div>
             </div>
           </div>
@@ -661,7 +749,7 @@
             <span class="discipline-tag">Python &amp; AI Applications</span>
           </p>
           <div class="pillar-tagline">
-            <span class="tagline-quote">“</span><span class="tagline-text">Practicing Romantic piano repertoire, writing reflective prose, and building practical tools in code.</span><span class="tagline-quote">”</span>
+            <span class="tagline-quote">“</span><span class="tagline-text">I practice Romantic piano repertoire and write reflective prose. In code, I build small practical tools.</span><span class="tagline-quote">”</span>
           </div>
         </article>
 
@@ -712,7 +800,7 @@
         <div class="works-carousel-controls">
           <div class="works-carousel-nav">
             <button type="button" class="works-arrow-btn" id="works-prev-btn" aria-label="Previous projects">&#8592;</button>
-            <span class="works-carousel-status" id="works-carousel-status" aria-live="polite">Showing 1-3 of 22</span>
+            <span class="works-carousel-status" id="works-carousel-status" aria-live="polite">Showing 1-3 of 20</span>
             <button type="button" class="works-arrow-btn" id="works-next-btn" aria-label="Next projects">&#8594;</button>
           </div>
           <div class="works-carousel-dots" id="works-carousel-dots" role="tablist" aria-label="Project pages"></div>
@@ -735,7 +823,7 @@
       <div class="section-header text-center">
         <span class="section-eyebrow">Interdisciplinary Inquiry</span>
         <h2 class="section-title">Flagship Research</h2>
-        <p class="section-desc">Independent studies and academic writing across modal logic, astronomy and tafsir, Qur'anic studies, musicology, and mathematics.</p>
+        <p class="section-desc">Independent studies and academic writing across modal logic, astronomy and tafsir, Qur'anic studies, and mathematics.</p>
       </div>
 
       <!-- Top Flagship Plaque (Full Width) -->
@@ -998,7 +1086,7 @@
                       <span class="dossier-kicker">Multi-Finger Coordination</span>
                     </div>
                     <p class="dossier-desc">
-                      Million Master in Cytus, with multi-finger play across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!. That finger speed and independence carries directly into my classical piano practice.
+                      Million Master in Cytus, with multi-finger play across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!. That finger speed and independence carry directly into my classical piano practice.
                     </p>
                   </div>
                 </div>
@@ -1281,10 +1369,10 @@
   </script>
 
   <!-- Data Fallback Globals -->
-  <script src="js/data.js?v=5.0.0"></script>
+  <script src="js/data.js?v=5.3.0"></script>
 
   <!-- Main App Script -->
-  <script src="js/app.js?v=5.0.0"></script>
+  <script src="js/app.js?v=5.3.0"></script>
 
 </body>
 </html>

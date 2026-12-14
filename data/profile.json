@@ -3,7 +3,7 @@
   "location": "Bandung, West Java, Indonesia · Open to Relocation (Jabodetabek) & Remote",
   "email": "luthfifauzan353@gmail.com",
   "headline": "Operations & Administration Specialist · Python & AI Builder",
-  "bio": "I work in operations and administration, build practical tools in Python, and spend my free time working through math and physics problems, playing classical piano, drawing, and writing. Over the past four years I have helped run a 40,000+ member online community with a 16-person staff team, checked 50-100 daily garment orders in MS Excel against physical stock, and matched courier parcel manifests on the ground. Outside work, I hold a Bachelor's degree (S.Ag.) in Quranic Studies and Tafsir, study in a mentor-led AI engineering track, and use this website as one home for both my work and the things I enjoy exploring.",
+  "bio": "I work in operations and administration, build practical tools in Python, and spend my free time on math and physics problems, classical piano, drawing, and writing. I run daily operations for a 40,000+ member online community with a 16-person staff team, checked 50-100 daily garment orders in MS Excel against physical stock, and matched courier waybills to parcel counts on the ground. I hold a Bachelor's degree (S.Ag.) in Quranic Studies and Tafsir and study in a mentor-led AI engineering track. This website is one home for my work and the things I enjoy exploring.",
   "stats": {
     "communityManaged": "40,000+ Community · 16 Staff",
     "englishLevel": "C2 English · EF SET 71/100",
@@ -233,7 +233,7 @@
       "organization": "Empire of Caveine | Remote, Freelance",
       "period": "Jun 2024 - Present",
       "highlights": [
-        "I manage daily operations for a 40,000+ member online community and supervise a 16-person staff team, keeping 2.5+ years running with zero major escalations.",
+        "I manage daily operations for a 40,000+ member online community and supervise a 16-person staff team. We have gone 2.5+ years with zero major escalations.",
         "I maintain, amend, and enforce all 81 pages of the community rulebook and staff SOP (Piagam Agung 33 pp. & Kitab Hukum 48 pp., covering 6 violation levels / Golongan I-VI) originally written by leadership, including live moderation and raid response.",
         "I write 3-to-14-page staff SWOT reviews, scored trial recruitment reports, interview panel evaluations, and 3-month conflict logs in MS Word, and track live moderation and staff task backlogs in MS Excel."
       ]
@@ -244,7 +244,7 @@
       "period": "Oct 2026 - Dec 2026",
       "highlights": [
         "I reached out to about 50 contacts and clients a month to guide them step by step through account registration and platform setup on MT4 and the Agrodana app.",
-        "I prepared daily market briefings using Forex.com and MT4, covering fundamental and technical analysis, entry price levels, trade suggestions, and stop-loss levels."
+        "I prepared daily market briefings using Forex.com and MT4. Each one covered fundamental and technical analysis, entry price levels, trade suggestions, and stop-loss levels."
       ]
     },
     {
@@ -261,8 +261,8 @@
       "organization": "Jamil Industry (Garment Manufacturing) | Kab. Bandung, Internship",
       "period": "Jun 2025 - Jul 2025",
       "highlights": [
-        "I processed, logged, and checked 50-100 daily garment orders in MS Excel, matching the daily order log against physical stock counts at the end of every shift with zero order discrepancies.",
-        "I coordinated daily shift handoffs and task order for a 6-person warehouse and production team, answering vendor and order-status questions on time."
+        "I processed, logged, and checked 50-100 daily garment orders in MS Excel. At the end of every shift I matched the order log against physical stock counts, with zero order discrepancies.",
+        "I coordinated daily shift handoffs and task order for a 6-person warehouse and production team, and answered vendor and order-status questions on time."
       ]
     },
     {
@@ -270,8 +270,8 @@
       "organization": "J&T Express | Kab. Bandung, Part-Time / Seasonal Full-Time",
       "period": "Jun 2022 - Mar 2024",
       "highlights": [
-        "I delivered 20-50 parcels a day on schedule across 21 months, working after classes on weekdays and full-time on free days and semester breaks.",
-        "I supported drop-point admin work by matching daily courier waybill manifests against physical parcel counts, sorting out address issues, and meeting daily dispatch cutoffs."
+        "I delivered 20-50 parcels a day on schedule across 21 months: after classes on weekdays, and full-time on free days and semester breaks.",
+        "I supported drop-point admin work. I matched daily courier waybill manifests against physical parcel counts, sorted out address issues, and met daily dispatch cutoffs."
       ]
     }
   ],
@@ -358,12 +358,12 @@
         {
           "name": "Spreadsheet",
           "icon": "assets/icons/spreadsheet.svg",
-          "capability": "Google Sheets & Microsoft Excel — data cleaning, Pivot Tables, XLOOKUP/IF, order reconciliation & staff tracking"
+          "capability": "Google Sheets & Microsoft Excel: data cleaning, Pivot Tables, XLOOKUP/IF, order reconciliation & staff tracking"
         },
         {
           "name": "Microsoft Foundry",
           "icon": "assets/icons/foundry.png",
-          "capability": "Microsoft Applied Skills certified — AI agent fundamentals & orchestration concepts"
+          "capability": "Microsoft Applied Skills certified: AI agent fundamentals & workflow concepts"
         },
         {
           "name": "MetaTrader 4",
@@ -381,9 +381,10 @@
           "capability": "Daily journaling, personal notes & project databases"
         },
         {
-          "name": "Canva",
-          "icon": "assets/icons/canva.svg",
-          "capability": "Visual presentations, social graphics & structured reporting layouts"
+          "name": "Looker Studio",
+          "icon": "assets/icons/looker-studio.svg",
+          "url": "https://lookerstudio.google.com/",
+          "capability": "Dashboard I built on top of my cleaned Netflix Google Sheet"
         }
       ]
     },
@@ -481,7 +482,7 @@
       "pillar": "Piano, Writing & Practical Code",
       "icon": "🎹",
       "fields": "Classical Piano · Short Stories & Travel Essays · Python & AI Applications",
-      "tagline": "Practicing Romantic piano repertoire, writing reflective prose, and building practical tools in code."
+      "tagline": "I practice Romantic piano repertoire and write reflective prose. In code, I build small practical tools."
     }
   ],
   "strategic_mastery": [
@@ -506,8 +507,215 @@
       "icon": "⚡",
       "title": "Rhythm Games: High-BPM Reflexes",
       "badge": "High-BPM Coordination",
-      "description": "Million Master in Cytus, with multi-finger play across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!. That finger speed and independence carries directly into my classical piano practice.",
+      "description": "Million Master in Cytus, with multi-finger play across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!. That finger speed and independence carry directly into my classical piano practice.",
       "repertoire": "Cytus · VOEZ · Deemo · Dynamix · BanG Dream! · osu!"
+    }
+  ],
+  "role_tracks": [
+    {
+      "slug": "ops-admin",
+      "aliases": [
+        "operations-admin",
+        "general",
+        "default",
+        "flagship"
+      ],
+      "title": "Operations & Administration",
+      "kicker": "FLAGSHIP DOSSIER",
+      "meta": "10-Slide Dossier · PDF & HTML · Excel, SOPs, 40k+ Ops",
+      "pitch": "I run daily operations for a 40,000+ member community and its 16-person staff team. I keep the 81-page rulebook current, and I checked 50-100 garment orders a day in MS Excel against physical stock.",
+      "isLive": true,
+      "portfolioUrl": "portfolio-dossier/",
+      "cvUrl": "assets/cv/cv-luthfi-fauzan-ops-admin.pdf",
+      "coverImage": null,
+      "previewHeading": "Operations & Administration Dossier",
+      "previewKicker": "LUTHFI FAUZAN · STANDALONE PORTFOLIO",
+      "previewFormat": "16:9 HTML & PDF",
+      "slideStrip": [
+        "01 Cover",
+        "03 Caveine SOP",
+        "04 Jamil & J&T",
+        "06 Python CSV",
+        "09 7 Certs"
+      ],
+      "metrics": [
+        {
+          "value": "40,000+ Members",
+          "label": "16 Staff · 81-Page Rulebook Upkeep"
+        },
+        {
+          "value": "50-100 / Day",
+          "label": "MS Excel Order & Physical Stock Match"
+        },
+        {
+          "value": "0.0005s + 20/20",
+          "label": "Python CSV Cleaner & Pytest Suite"
+        }
+      ]
+    },
+    {
+      "slug": "admin",
+      "aliases": [
+        "administration",
+        "document-control"
+      ],
+      "title": "Administration",
+      "kicker": "ROLE TRACK",
+      "meta": "Document Control · MS Word & MS Excel · 100 WPM (98% Accuracy)",
+      "pitch": "I write 3-to-14-page staff reviews and keep the rulebook updated in MS Word. At Jamil Industry I logged 50-100 orders a day in MS Excel and matched them to physical stock with zero discrepancies.",
+      "isLive": false,
+      "portfolioUrl": null,
+      "cvUrl": "assets/cv/cv-luthfi-fauzan-administration.pdf",
+      "coverImage": null,
+      "previewHeading": "Office Admin & Document Control Blueprint",
+      "previewKicker": "TARGET · INDONESIAN CORPORATE & REMOTE ADMIN",
+      "previewFormat": "TRACK BLUEPRINT",
+      "metrics": [
+        {
+          "value": "100 WPM",
+          "label": "Certified Touch-Typing (98% Accuracy)"
+        },
+        {
+          "value": "81 Pages",
+          "label": "Rulebook & Staff Reports Maintained in MS Word"
+        },
+        {
+          "value": "0 Discrepancies",
+          "label": "50-100 Daily Orders Checked in MS Excel"
+        }
+      ]
+    },
+    {
+      "slug": "operations",
+      "aliases": [
+        "ops",
+        "warehouse-ops",
+        "logistics"
+      ],
+      "title": "Operations",
+      "kicker": "ROLE TRACK",
+      "meta": "Shift Handoffs · Stock Reconciliation · Dispatch & Floor Ops",
+      "pitch": "At Jamil Industry I coordinated daily shift handoffs for a 6-person warehouse and production team. At J&T Express I matched courier waybill manifests to physical parcel counts and met the daily dispatch cutoff.",
+      "isLive": false,
+      "portfolioUrl": null,
+      "cvUrl": "assets/cv/cv-luthfi-fauzan-operations.pdf",
+      "coverImage": null,
+      "previewHeading": "Floor, Warehouse & Dispatch Operations",
+      "previewKicker": "TARGET · CORPORATE & LOGISTICS OPERATIONS",
+      "previewFormat": "TRACK BLUEPRINT",
+      "metrics": [
+        {
+          "value": "20-50 Parcels",
+          "label": "Daily J&T Delivery & Waybill Matching (21 Mos)"
+        },
+        {
+          "value": "6-Person Team",
+          "label": "Warehouse Shift Handoffs at Jamil Industry"
+        },
+        {
+          "value": "2.5+ Years",
+          "label": "16-Staff Supervision With Zero Major Escalations"
+        }
+      ]
+    },
+    {
+      "slug": "community-ops",
+      "aliases": [
+        "community",
+        "remote-community-ops",
+        "trust-safety"
+      ],
+      "title": "Community Ops",
+      "kicker": "ROLE TRACK",
+      "meta": "Remote APAC & Global · 40,000+ Members · C2 English (71/100)",
+      "pitch": "I handle daily moderation and raid response for a 40,000+ member community, supervise its 16-person staff team, and enforce a 6-level rulebook. I work in Indonesian and C2 English.",
+      "isLive": false,
+      "portfolioUrl": null,
+      "cvUrl": "assets/cv/cv-luthfi-fauzan-community-ops.pdf",
+      "coverImage": null,
+      "previewHeading": "Community Operations & Moderation Lead",
+      "previewKicker": "TARGET · REMOTE APAC & GLOBAL TEAMS",
+      "previewFormat": "TRACK BLUEPRINT",
+      "metrics": [
+        {
+          "value": "40,000+ Members",
+          "label": "Daily Discord Operations & Raid Response"
+        },
+        {
+          "value": "Golongan I-VI",
+          "label": "6-Level Violation Scale & Fair Appeal Reviews"
+        },
+        {
+          "value": "C2 English",
+          "label": "EF SET 71/100 (Speaking 81 C2 · Reading 80 C2)"
+        }
+      ]
+    },
+    {
+      "slug": "data-analyst",
+      "aliases": [
+        "data",
+        "analyst",
+        "data-operations-analyst"
+      ],
+      "title": "Data Analyst",
+      "kicker": "ROLE TRACK",
+      "meta": "Google Sheets & Excel · Looker Studio · Python Data Cleaning",
+      "pitch": "I cleaned a messy Netflix dataset in Google Sheets, built Pivot Tables on it, and connected a Looker Studio dashboard. In Python I wrote a script that cleans CSV files and writes a plain summary.",
+      "isLive": false,
+      "portfolioUrl": null,
+      "cvUrl": "assets/cv/cv-luthfi-fauzan-data-analyst.pdf",
+      "coverImage": null,
+      "previewHeading": "Operations Data & Reporting Analytics",
+      "previewKicker": "TARGET · JUNIOR DATA & REPORTING ANALYST",
+      "previewFormat": "TRACK BLUEPRINT",
+      "metrics": [
+        {
+          "value": "Pivot + Looker",
+          "label": "Cleaned Netflix Dataset & Interactive Dashboard"
+        },
+        {
+          "value": "0.0005s",
+          "label": "Single-Pass Python CSV Cleaner & Summary Script"
+        },
+        {
+          "value": "0 Duplicates",
+          "label": "Column Splitting, Null Rules & Outlier Checks"
+        }
+      ]
+    },
+    {
+      "slug": "python-ai",
+      "aliases": [
+        "python",
+        "ai",
+        "python-ai-intern"
+      ],
+      "title": "Python & AI",
+      "kicker": "ROLE TRACK",
+      "meta": "Python · SQLite & SQLAlchemy · Gemini API · Raw NumPy",
+      "pitch": "I build small Python tools and test them. My Daily Writing Companion is a 4-layer desktop app with 20/20 Pytest tests, and I wrote a neural network classifier in raw NumPy without ML libraries.",
+      "isLive": false,
+      "portfolioUrl": null,
+      "cvUrl": "assets/cv/cv-luthfi-fauzan-python-ai.pdf",
+      "coverImage": null,
+      "previewHeading": "Python Software & AI Workflow Track",
+      "previewKicker": "TARGET · PYTHON & AI ENGINEERING INTERN",
+      "previewFormat": "TRACK BLUEPRINT",
+      "metrics": [
+        {
+          "value": "20 / 20 Pytest",
+          "label": "4-Layer Desktop App (CustomTkinter & SQLite)"
+        },
+        {
+          "value": "< 1e-9 Error",
+          "label": "Raw NumPy 2-Layer XOR Network & Gradient Check"
+        },
+        {
+          "value": "MS Foundry",
+          "label": "Applied Skills Certified · Antigravity & Notion MCP"
+        }
+      ]
     }
   ]
 }

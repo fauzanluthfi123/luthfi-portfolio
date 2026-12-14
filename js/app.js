@@ -419,15 +419,10 @@ const STATUS_LABELS = {
 
 /* ── Standby links, action buttons & atelier ledger (TASK-RM-05/06/07/08) ─────────
    Standby links never navigate: they raise the toast so no placeholder ever 404s. */
-const STANDBY_LINKS = {
-  '#travel-site-soon': {
-    label: 'Travel Website · Soon ↗',
-    toast: "My travel writing website (Elektra's Travel Journey) is on its way to launch. Live link coming soon."
-  }
-};
+const STANDBY_LINKS = {};   // no placeholder links left: the travel site now links to its live WIP preview
 
 /** Link keys surfaced as direct actions on the work card footer (in display order). */
-const CARD_LINK_KEYS = ['discord', 'travelSite', 'hermit', 'wattpad', 'substack', 'zenodo', 'blogspot', 'youtube', 'salon', 'live', 'charters', 'github', 'cara', 'atelier'];
+const CARD_LINK_KEYS = ['discord', 'travelSite', 'hermit', 'wattpad', 'substack', 'zenodo', 'blogspot', 'youtube', 'salon', 'live', 'looker', 'charters', 'github', 'cara', 'atelier'];
 
 /** The 5 donated 2023 works recorded in the Exhibited & Donated Provenance Ledger. */
 const ATELIER_2023_LEDGER = [
@@ -450,7 +445,7 @@ function linkActionHtml(key, url, ctx) {
   const k    = String(key).toLowerCase();
   const base = ctx === 'card' ? 'btn-card-action' : 'modal-link-btn';
   const kind = ctx === 'card'
-    ? (k === 'live' ? 'btn-live' : (k === 'wattpad' ? 'btn-wattpad' : (k === 'discord' || k === 'travelsite' || k === 'blogspot' || k === 'hermit' || k === 'youtube' || k === 'salon' || k === 'substack' || k === 'zenodo' || k === 'cara' || k === 'atelier') ? 'btn-live' : 'btn-repo'))
+    ? (k === 'live' ? 'btn-live' : (k === 'wattpad' ? 'btn-wattpad' : (k === 'discord' || k === 'travelsite' || k === 'looker' || k === 'blogspot' || k === 'hermit' || k === 'youtube' || k === 'salon' || k === 'substack' || k === 'zenodo' || k === 'cara' || k === 'atelier') ? 'btn-live' : 'btn-repo'))
     : '';
   const standby = STANDBY_LINKS[url];
   if (standby) {
@@ -722,17 +717,28 @@ function buildReadingRoomHtml(room) {
 /* ── Canonical Tools Ecosystem Icon Registry for Works Cards & Modals ── */
 const TOOL_ICON_MAP = {
   'Spreadsheet':             'assets/icons/spreadsheet.svg',
+  'Google Sheets':           'assets/icons/spreadsheet.svg',
+  'MS Excel':                'assets/icons/microsoft-excel.svg',
+  'MS Word':                 'assets/icons/microsoft-word.svg',
+  'Looker Studio':           'assets/icons/looker-studio.svg',
   'Microsoft Foundry':       'assets/icons/foundry.png',
   'MetaTrader 4':            'assets/icons/metatrader4.png',
   'Clockify':                'assets/icons/clockify.png',
   'Notion':                  'assets/icons/notion.png',
-  'Canva':                   'assets/icons/canva.svg',
   'Python':                  'assets/icons/python-seeklogo.png',
   'Python (NumPy / pandas)': 'assets/icons/python-seeklogo.png',
+  'NumPy':                   'assets/icons/numpy-seeklogo.png',
+  'pandas':                  'assets/icons/pandas.png',
+  'SQLite':                  'assets/icons/sqlite.svg',
+  'Pytest':                  'assets/icons/pytest.svg',
+  'Gemini API':              'assets/icons/gemini.svg',
   'VS Code':                 'assets/icons/visual-studio-code.png',
   'Git / GitHub':            'assets/icons/github.svg',
   'Kiro':                    'assets/icons/kiro.svg',
   'HTML':                    'assets/icons/html5.svg',
+  'CSS':                     'assets/icons/css3.svg',
+  'JavaScript':              'assets/icons/javascript.svg',
+  'Vercel':                  'assets/icons/vercel.svg',
   'Antigravity':             'assets/icons/antigravity.svg',
   'Obsidian':                'assets/icons/obsidian.svg',
   'IMSLP':                   'assets/icons/imslp.svg',
@@ -740,6 +746,11 @@ const TOOL_ICON_MAP = {
   'DaVinci Resolve':         'assets/icons/davinci-resolve.png',
   'iNaturalist':             'assets/icons/inaturalist.svg',
   'MyHermit':                'assets/icons/myhermit.svg',
+  'Discord':                 'assets/icons/discord.svg',
+  'YouTube':                 'assets/icons/youtube.svg',
+  'Blogger':                 'assets/icons/blogger.svg',
+  'Zenodo':                  'assets/icons/zenodo.svg',
+  'Wattpad':                 'assets/icons/wattpad.svg',
 };
 
 /**
@@ -842,7 +853,8 @@ function buildWorkCard(work) {
       .join('');
     if (btns) cardActions = `<div class="card-direct-actions">${btns}</div>`;
   } else if (Array.isArray(work.videos) && work.videos.length) {
-    cardActions = `<div class="card-direct-actions"><span class="btn-card-action btn-live">Watch ${work.videos.length} Reels ▶</span></div>`;
+    const reelLabel = work.videos.length === 1 ? 'Watch Showcase ▶' : `Watch ${work.videos.length} Reels ▶`;
+    cardActions = `<div class="card-direct-actions"><span class="btn-card-action btn-live">${reelLabel}</span></div>`;
   }
 
   card.innerHTML = `
@@ -1304,21 +1316,27 @@ function buildModalHTML(work) {
 
   if (Array.isArray(work.videos) && work.videos.length) {
     const firstVid = work.videos[0];
-    const pillsHtml = work.videos.map((v, idx) => `
-      <button
-        type="button"
-        class="modal-video-pill${idx === 0 ? ' is-active' : ''}"
-        role="tab"
-        aria-selected="${idx === 0 ? 'true' : 'false'}"
-        data-modal-video-src="${escHtml(encodeURI(v.src))}"
-        data-modal-video-caption="${escHtml(v.caption || '')}"
-      >${escHtml(v.label || `Reel ${idx + 1}`)}</button>`).join('');
+    const hasMultipleReels = work.videos.length > 1;
+    const pillsHtml = hasMultipleReels
+      ? `<div class="modal-video-switcher" role="tablist" aria-label="Showcase video reels">${work.videos.map((v, idx) => `
+          <button
+            type="button"
+            class="modal-video-pill${idx === 0 ? ' is-active' : ''}"
+            role="tab"
+            aria-selected="${idx === 0 ? 'true' : 'false'}"
+            data-modal-video-src="${escHtml(encodeURI(v.src))}"
+            data-modal-video-caption="${escHtml(v.caption || '')}"
+          >${escHtml(v.label || `Reel ${idx + 1}`)}</button>`).join('')}
+        </div>`
+      : '';
+    const videoKicker = hasMultipleReels
+      ? 'LOCAL SHOWCASE REELS · SELECT A DISCIPLINE'
+      : `LOCAL 1080P PERFORMANCE REEL · ${escHtml((firstVid.label || 'EDITED IN DAVINCI RESOLVE').toUpperCase())}`;
     typeSpecificHtml = `
       <div class="modal-video-showcase">
         <div class="modal-video-header">
-          <span class="modal-video-kicker">LOCAL SHOWCASE REELS · SELECT A DISCIPLINE</span>
-          <div class="modal-video-switcher" role="tablist" aria-label="Showcase video reels">${pillsHtml}
-          </div>
+          <span class="modal-video-kicker">${videoKicker}</span>
+          ${pillsHtml}
         </div>
         <div class="modal-video-stage">
           <video
@@ -1445,7 +1463,8 @@ function buildModalHTML(work) {
 function formatLinkLabel(key) {
   const k = key.toLowerCase();
   if (k === 'discord')    return 'Join Discord Server ↗';
-  if (k === 'travelsite') return 'Travel Website · Soon ↗';
+  if (k === 'travelsite') return 'Preview Site (WIP) ↗';
+  if (k === 'looker')     return 'Open Looker Studio Dashboard ↗';
   if (k === 'wattpad')    return 'Wattpad Catalog ↗';
   if (k === 'hermit')     return 'Read on Hermit ↗';
   if (k === 'magnolia')   return "Magnolia's on Wattpad ↗";
@@ -1530,6 +1549,9 @@ function renderProfile(profile) {
     ];
     aboutTagsEl.innerHTML = highlights.map(t => `<span class="work-tag" style="padding: 4px 12px; font-size: 0.8rem;">${escHtml(t)}</span>`).join('');
   }
+
+  // ---- Role Portfolio & CV Spotlight Carousel ----
+  initRoleSpotlight(profile.role_tracks || []);
 
   // ---- Languages ----
   renderLanguages(profile.languages || []);
@@ -2850,25 +2872,412 @@ function initHorizonsAura() {
    11c. TOOLS DOCK INTERACTION CONTROLLER (Interactive Dock Style)
    ============================================================ */
 /**
- * initToolDockInteraction - manages click & touch toggle for tool popovers.
+ * initRoleSpotlight - renders & controls the Crunchyroll-style Role Portfolio & CV
+ * Spotlight Carousel inside #about, with ~6.5s auto-advance, pause on hover/focus/manual
+ * interaction, prefers-reduced-motion support, and ?track=<slug> URL targeting.
+ * @param {Array} tracks
  */
-function initToolDockInteraction() {
-  const dockItems = document.querySelectorAll('.tool-dock-item');
-  if (!dockItems.length) return;
+function initRoleSpotlight(tracks) {
+  const root     = document.getElementById('role-spotlight');
+  const stage    = document.getElementById('role-spotlight-stage');
+  const pillsEl  = document.getElementById('role-spotlight-pills');
+  const prevBtn  = document.getElementById('role-spotlight-prev');
+  const nextBtn  = document.getElementById('role-spotlight-next');
+  const captionEl = document.getElementById('role-spotlight-caption');
+  if (!root || !stage || !Array.isArray(tracks) || !tracks.length) return;
 
-  dockItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-      // Toggle active state on mobile tap
-      const wasActive = item.classList.contains('is-active');
-      dockItems.forEach(d => d.classList.remove('is-active'));
-      if (!wasActive) item.classList.add('is-active');
+  const total = tracks.length;
+  const pad2  = n => String(n).padStart(2, '0');
+
+  stage.innerHTML = tracks.map((track, idx) => {
+    const slug       = String(track.slug || `track-${idx + 1}`);
+    const isLive     = Boolean(track.isLive && track.portfolioUrl);
+    const trackNum   = `${pad2(idx + 1)} / ${pad2(total)}`;
+    const kickerText = `ROLE DOSSIER & CV · TRACK ${trackNum}${track.kicker ? ` · ${track.kicker}` : ''}`;
+
+    const coverImgHtml = track.coverImage
+      ? `<img src="${escHtml(encodeURI(track.coverImage))}" alt="" class="spotlight-cover-img" loading="lazy" />`
+      : '';
+
+    const badgeClass = isLive ? 'is-live' : 'is-ongoing';
+    const badgeLabel = isLive ? 'LIVE DOSSIER · 10 SLIDES' : 'PORTFOLIO ONGOING · CV READY';
+    const frameClass = isLive ? 'spotlight-preview-frame is-live-dossier' : 'spotlight-preview-frame is-blueprint';
+
+    const metricsHtml = Array.isArray(track.metrics) && track.metrics.length
+      ? `<div class="spotlight-preview-metrics">${track.metrics.slice(0, 3).map(m => `
+          <div class="spotlight-metric-item">
+            <span class="spotlight-metric-val">${escHtml(m.value || '')}</span>
+            <span class="spotlight-metric-lbl">${escHtml(m.label || '')}</span>
+          </div>`).join('')}
+        </div>`
+      : '';
+
+    const slideStripHtml = Array.isArray(track.slideStrip) && track.slideStrip.length
+      ? `<div class="spotlight-preview-slides-strip">${track.slideStrip.map(s => `<span>${escHtml(s)}</span>`).join('')}</div>`
+      : '';
+
+    const previewCardHtml = track.coverImage
+      ? ''
+      : `<div class="${frameClass}">
+          <div class="spotlight-preview-topbar">
+            <span class="spotlight-preview-badge ${badgeClass}"><span class="spotlight-badge-dot"></span>${badgeLabel}</span>
+            <span class="spotlight-preview-format">${escHtml(track.previewFormat || '')}</span>
+          </div>
+          <div class="spotlight-preview-header">
+            <span class="spotlight-preview-kicker">${escHtml(track.previewKicker || '')}</span>
+            <h4 class="spotlight-preview-heading">${escHtml(track.previewHeading || track.title || '')}</h4>
+          </div>
+          ${metricsHtml}
+          ${slideStripHtml}
+        </div>`;
+
+    const primaryCtaHtml = isLive
+      ? `<a href="${escHtml(encodeURI(track.portfolioUrl))}" target="_blank" rel="noopener noreferrer" class="spotlight-btn spotlight-btn-primary">Open Portfolio ↗</a>`
+      : `<span class="spotlight-btn spotlight-btn-ongoing" role="status" aria-label="Dedicated 10-slide portfolio for ${escHtml(track.title || 'this track')} is currently ongoing">Portfolio Ongoing</span>`;
+
+    const cvCtaHtml = track.cvUrl
+      ? `<a href="${escHtml(encodeURI(track.cvUrl))}" target="_blank" rel="noopener noreferrer" class="spotlight-btn spotlight-btn-cv">View CV ↗</a>`
+      : '';
+
+    return `
+      <article
+        class="role-spotlight-slide${idx === 0 ? ' is-active' : ''}"
+        data-track-slug="${escHtml(slug)}"
+        data-theme="${escHtml(slug)}"
+        role="tabpanel"
+        aria-roledescription="slide"
+        aria-label="${escHtml(`${idx + 1} of ${total}: ${track.title || ''}`)}"
+        aria-hidden="${idx === 0 ? 'false' : 'true'}"
+      >
+        <div class="spotlight-backdrop" aria-hidden="true">
+          <div class="spotlight-backdrop-glow"></div>
+          ${coverImgHtml}
+          ${previewCardHtml}
+        </div>
+        <div class="spotlight-scrim" aria-hidden="true"></div>
+        <div class="spotlight-content">
+          <span class="spotlight-kicker">${escHtml(kickerText)}</span>
+          <h3 class="spotlight-title">${escHtml(track.title || '')}</h3>
+          <p class="spotlight-meta">${escHtml(track.meta || '')}</p>
+          <p class="spotlight-pitch">${escHtml(track.pitch || '')}</p>
+          <div class="spotlight-actions">
+            ${primaryCtaHtml}
+            ${cvCtaHtml}
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+
+  if (pillsEl) {
+    pillsEl.innerHTML = tracks.map((track, idx) => `
+      <button
+        type="button"
+        class="spotlight-pill${idx === 0 ? ' is-active' : ''}"
+        role="tab"
+        aria-selected="${idx === 0 ? 'true' : 'false'}"
+        aria-label="${escHtml(`Track ${idx + 1}: ${track.title || ''}`)}"
+        data-track-index="${idx}"
+      ><span class="spotlight-pill-fill"></span></button>`).join('');
+  }
+
+  const slides = Array.from(stage.querySelectorAll('.role-spotlight-slide'));
+  const pills  = pillsEl ? Array.from(pillsEl.querySelectorAll('.spotlight-pill')) : [];
+
+  // Resolve ?track=<slug> from URL query or hash query (e.g., ?track=data-analyst#about)
+  let requestedSlug = '';
+  try {
+    const searchParams = new URLSearchParams(window.location.search);
+    requestedSlug = (searchParams.get('track') || '').trim().toLowerCase();
+    if (!requestedSlug && window.location.hash.includes('?')) {
+      const hashQuery = window.location.hash.split('?')[1] || '';
+      requestedSlug = (new URLSearchParams(hashQuery).get('track') || '').trim().toLowerCase();
+    }
+  } catch (_) {
+    requestedSlug = '';
+  }
+
+  let activeIdx = 0;
+  let matchedByUrl = false;
+  if (requestedSlug) {
+    const foundIdx = tracks.findIndex(t => {
+      const primary = String(t.slug || '').toLowerCase();
+      const aliases = Array.isArray(t.aliases) ? t.aliases.map(a => String(a).toLowerCase()) : [];
+      return primary === requestedSlug || aliases.includes(requestedSlug);
+    });
+    if (foundIdx >= 0) {
+      activeIdx = foundIdx;
+      matchedByUrl = true;
+    }
+  }
+
+  const AUTO_MS = 6500;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reducedMotion = reducedMotionQuery.matches;
+  let isHovered = false;
+  let isFocused = false;
+  let isManualPaused = false;
+  let elapsedMs = 0;
+  let lastFrameTs = null;
+  let rafId = null;
+
+  function setPillProgress(idx, ratio) {
+    pills.forEach((pill, i) => {
+      if (i === idx) {
+        pill.style.setProperty('--pill-progress', String(Math.max(0, Math.min(1, ratio))));
+      } else {
+        pill.style.removeProperty('--pill-progress');
+      }
+    });
+  }
+
+  function goToSlide(nextIdx, fromUser = false) {
+    activeIdx = ((nextIdx % total) + total) % total;
+    elapsedMs = 0;
+    lastFrameTs = null;
+    if (fromUser) isManualPaused = true;
+
+    slides.forEach((slide, i) => {
+      const active = i === activeIdx;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      // Prevent hidden slides' links from intercepting Tab order
+      slide.querySelectorAll('a, button').forEach(el => {
+        if (active) el.removeAttribute('tabindex');
+        else el.setAttribute('tabindex', '-1');
+      });
+    });
+
+    pills.forEach((pill, i) => {
+      const active = i === activeIdx;
+      pill.classList.toggle('is-active', active);
+      pill.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    if (captionEl && tracks[activeIdx]) {
+      captionEl.textContent = tracks[activeIdx].isLive
+        ? 'Live 10-slide dossier & tailored CV ready'
+        : 'Tailored CV ready · 10-slide dossier ongoing';
+    }
+
+    setPillProgress(activeIdx, (reducedMotion || isManualPaused) ? 1 : 0);
+  }
+
+  function tick(ts) {
+    if (reducedMotion || isManualPaused || isHovered || isFocused || document.hidden) {
+      lastFrameTs = null;
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+    if (lastFrameTs === null) lastFrameTs = ts;
+    const delta = Math.min(120, Math.max(0, ts - lastFrameTs));
+    lastFrameTs = ts;
+    elapsedMs += delta;
+
+    if (elapsedMs >= AUTO_MS) {
+      goToSlide(activeIdx + 1, false);
+    } else {
+      setPillProgress(activeIdx, elapsedMs / AUTO_MS);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // Controls wiring
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => goToSlide(activeIdx - 1, true));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => goToSlide(activeIdx + 1, true));
+  }
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const idx = Number(pill.dataset.trackIndex);
+      if (!Number.isNaN(idx)) goToSlide(idx, true);
     });
   });
 
-  // Tap outside dismisses any open mobile tool card
-  document.addEventListener('click', (e) => {
+  // Pause on hover, focus, or keyboard arrow navigation
+  root.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'touch') isHovered = true;
+  });
+  root.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'touch') {
+      isHovered = false;
+      lastFrameTs = null;
+    }
+  });
+  root.addEventListener('focusin', () => { isFocused = true; });
+  root.addEventListener('focusout', e => {
+    if (!root.contains(e.relatedTarget)) {
+      isFocused = false;
+      lastFrameTs = null;
+    }
+  });
+  root.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToSlide(activeIdx - 1, true);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToSlide(activeIdx + 1, true);
+    }
+  });
+
+  if (typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', ev => {
+      reducedMotion = ev.matches;
+      setPillProgress(activeIdx, (reducedMotion || isManualPaused) ? 1 : (elapsedMs / AUTO_MS));
+    });
+  }
+
+  // Initialize starting slide (honoring ?track=<slug>)
+  goToSlide(activeIdx, false);
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(tick);
+
+  // If visitor opened a ?track=<slug> deep link without an explicit hash, scroll smoothly to #about
+  if (matchedByUrl && !window.location.hash) {
+    const aboutEl = document.getElementById('about');
+    if (aboutEl) {
+      setTimeout(() => {
+        aboutEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }, 120);
+    }
+  }
+}
+
+/**
+ * initToolDockInteraction - manages flicker-free "lights-off" spotlight across
+ * zero-gap .tool-dock-item rows (~95ms leave debounce), keyboard focus, and touch tap.
+ */
+function initToolDockInteraction() {
+  const ecosystem = document.querySelector('.tools-ecosystem');
+  const rows = Array.from(document.querySelectorAll('.tools-grid-6, .tools-grid-5'));
+  const dockItems = Array.from(document.querySelectorAll('.tool-dock-item'));
+  if (!dockItems.length || !rows.length) return;
+
+  if (ecosystem) ecosystem.classList.add('js-spotlight-ready');
+
+  const LEAVE_DEBOUNCE_MS = 95;
+  const rowTimers = new WeakMap();
+  let lastPointerType = 'mouse';
+
+  function cancelRowTimer(row) {
+    const t = rowTimers.get(row);
+    if (t) {
+      clearTimeout(t);
+      rowTimers.delete(row);
+    }
+  }
+
+  function clearOtherRows(activeRow) {
+    rows.forEach(row => {
+      if (row === activeRow) return;
+      cancelRowTimer(row);
+      row.querySelectorAll('.tool-dock-item').forEach(el => {
+        el.classList.remove('is-spotlight', 'is-active');
+      });
+      if (!row.querySelector('.tool-dock-item:focus-within')) {
+        row.classList.remove('has-spotlight');
+      }
+    });
+  }
+
+  function activateItem(row, item) {
+    cancelRowTimer(row);
+    clearOtherRows(row);
+    row.classList.add('has-spotlight');
+    row.querySelectorAll('.tool-dock-item').forEach(el => {
+      if (el !== item) el.classList.remove('is-spotlight');
+    });
+    item.classList.add('is-spotlight');
+  }
+
+  function scheduleRowClear(row) {
+    cancelRowTimer(row);
+    const timer = setTimeout(() => {
+      rowTimers.delete(row);
+      const focused = row.querySelector('.tool-dock-item:focus-within');
+      const tapped  = row.querySelector('.tool-dock-item.is-active');
+      const keep    = focused || tapped;
+      row.querySelectorAll('.tool-dock-item').forEach(el => {
+        el.classList.toggle('is-spotlight', el === keep);
+      });
+      row.classList.toggle('has-spotlight', Boolean(keep));
+    }, LEAVE_DEBOUNCE_MS);
+    rowTimers.set(row, timer);
+  }
+
+  rows.forEach(row => {
+    const items = Array.from(row.querySelectorAll('.tool-dock-item'));
+
+    items.forEach(item => {
+      item.addEventListener('pointerdown', e => {
+        lastPointerType = e.pointerType || 'mouse';
+      });
+
+      item.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'touch') return;
+        lastPointerType = e.pointerType || 'mouse';
+        activateItem(row, item);
+      });
+
+      item.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'touch') return;
+        // If moving directly into an adjacent sibling in the same row, its pointerenter
+        // cancels this timer in 0ms, transferring spotlight without any full-brightness flash.
+        scheduleRowClear(row);
+      });
+
+      item.addEventListener('focusin', () => {
+        activateItem(row, item);
+      });
+
+      item.addEventListener('focusout', () => {
+        scheduleRowClear(row);
+      });
+
+      item.addEventListener('click', () => {
+        const isCoarse = lastPointerType === 'touch' || window.matchMedia('(hover: none)').matches;
+        if (!isCoarse) return;
+        const wasActive = item.classList.contains('is-active');
+        dockItems.forEach(d => d.classList.remove('is-active', 'is-spotlight'));
+        rows.forEach(r => {
+          cancelRowTimer(r);
+          r.classList.remove('has-spotlight');
+        });
+        if (!wasActive) {
+          item.classList.add('is-active', 'is-spotlight');
+          row.classList.add('has-spotlight');
+        }
+      });
+    });
+
+    row.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      scheduleRowClear(row);
+    });
+  });
+
+  // Tap outside or Escape dismisses any open mobile tool popover
+  document.addEventListener('click', e => {
     if (!e.target.closest('.tool-dock-item')) {
-      dockItems.forEach(d => d.classList.remove('is-active'));
+      dockItems.forEach(d => d.classList.remove('is-active', 'is-spotlight'));
+      rows.forEach(r => {
+        cancelRowTimer(r);
+        if (!r.querySelector('.tool-dock-item:focus-within')) {
+          r.classList.remove('has-spotlight');
+        }
+      });
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      dockItems.forEach(d => d.classList.remove('is-active', 'is-spotlight'));
+      rows.forEach(r => {
+        cancelRowTimer(r);
+        r.classList.remove('has-spotlight');
+      });
     }
   });
 }
@@ -3008,7 +3417,7 @@ const STRATEGIC_DISCIPLINES = {
     title: "Rhythm Games: High-BPM Reflexes",
     kicker: "REPRESENTATIVE REEL · HIGH-BPM COORDINATION",
     badge: "High-BPM Coordination",
-    description: "Million Master in Cytus, with multi-finger play across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!. That finger speed and independence carries directly into my classical piano practice.",
+    description: "Million Master in Cytus, with multi-finger play across VOEZ, Deemo, Dynamix, BanG Dream!, and osu!. That finger speed and independence carry directly into my classical piano practice.",
     repertoireLabel: "Games & Piano Link:",
     repertoireLine: "Cytus · VOEZ · Deemo · Dynamix · BanG Dream! · osu!",
     videoSrc: "assets/video/rhythm-showcase.mp4",
@@ -3346,7 +3755,7 @@ async function handleDiplomaticDispatch(e) {
     // Network request failed: show error state and fall back to mailto:
     if (statusEl) {
       statusEl.setAttribute('data-state', 'error');
-      statusEl.textContent = 'Network unreachable — opening your email client as fallback.';
+      statusEl.textContent = 'Network unreachable - opening your email client as fallback.';
     }
     if (textEl) textEl.textContent = 'Opening Email Client...';
 

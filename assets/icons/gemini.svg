@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="gem_grad" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="52%" stop-color="#9B72CB"/>
+      <stop offset="100%" stop-color="#D96570"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8C64 38.9 38.9 64 8 64C38.9 64 64 89.1 64 120C64 89.1 89.1 64 120 64C89.1 64 64 38.9 64 8Z" fill="url(#gem_grad)"/>
+</svg>

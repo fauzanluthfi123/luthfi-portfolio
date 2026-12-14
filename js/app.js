@@ -422,7 +422,7 @@ const STATUS_LABELS = {
 const STANDBY_LINKS = {};   // no placeholder links left: the travel site now links to its live WIP preview
 
 /** Link keys surfaced as direct actions on the work card footer (in display order). */
-const CARD_LINK_KEYS = ['discord', 'travelSite', 'hermit', 'wattpad', 'substack', 'zenodo', 'blogspot', 'youtube', 'salon', 'live', 'looker', 'charters', 'github', 'cara', 'atelier'];
+const CARD_LINK_KEYS = ['discord', 'travelSite', 'hermit', 'wattpad', 'substack', 'zenodo', 'blogspot', 'youtube', 'salon', 'live', 'doc', 'looker', 'charters', 'github', 'cara', 'atelier'];
 
 /** The 5 donated 2023 works recorded in the Exhibited & Donated Provenance Ledger. */
 const ATELIER_2023_LEDGER = [
@@ -445,7 +445,7 @@ function linkActionHtml(key, url, ctx) {
   const k    = String(key).toLowerCase();
   const base = ctx === 'card' ? 'btn-card-action' : 'modal-link-btn';
   const kind = ctx === 'card'
-    ? (k === 'live' ? 'btn-live' : (k === 'wattpad' ? 'btn-wattpad' : (k === 'discord' || k === 'travelsite' || k === 'looker' || k === 'blogspot' || k === 'hermit' || k === 'youtube' || k === 'salon' || k === 'substack' || k === 'zenodo' || k === 'cara' || k === 'atelier') ? 'btn-live' : 'btn-repo'))
+    ? (k === 'live' ? 'btn-live' : (k === 'wattpad' ? 'btn-wattpad' : (k === 'discord' || k === 'travelsite' || k === 'looker' || k === 'doc' || k === 'blogspot' || k === 'hermit' || k === 'youtube' || k === 'salon' || k === 'substack' || k === 'zenodo' || k === 'cara' || k === 'atelier') ? 'btn-live' : 'btn-repo'))
     : '';
   const standby = STANDBY_LINKS[url];
   if (standby) {
@@ -455,8 +455,9 @@ function linkActionHtml(key, url, ctx) {
     return `<a href="${escHtml(url)}" class="${base} ${kind}" data-scroll-to="${escHtml(url)}">${escHtml(formatLinkLabel(key))}</a>`;
   }
   const label = (k === 'charters') ? 'Penal Matrix ↗'
-    : (k === 'live' && String(url).includes('docs.google.com/spreadsheets')) ? 'Open Google Sheet ↗'
+    : (k === 'live' && String(url).includes('docs.google.com/spreadsheets')) ? (ctx === 'card' ? 'Live Sheet ↗' : 'Open Google Sheet ↗')
     : (k === 'live' && ctx === 'card') ? null   // resolved by caller (Live Site / Executive Charter)
+    : (k === 'looker' && ctx === 'card') ? 'Looker Studio ↗'
     : formatLinkLabel(key);
   return `<a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" class="${base} ${kind}">${escHtml(label === null ? 'Live Site ↗' : label)}</a>`;
 }
@@ -718,6 +719,7 @@ function buildReadingRoomHtml(room) {
 const TOOL_ICON_MAP = {
   'Spreadsheet':             'assets/icons/spreadsheet.svg',
   'Google Sheets':           'assets/icons/spreadsheet.svg',
+  'Google Docs':             'assets/icons/google-docs.svg',
   'MS Excel':                'assets/icons/microsoft-excel.svg',
   'MS Word':                 'assets/icons/microsoft-word.svg',
   'Looker Studio':           'assets/icons/looker-studio.svg',
@@ -1465,6 +1467,7 @@ function formatLinkLabel(key) {
   if (k === 'discord')    return 'Join Discord Server ↗';
   if (k === 'travelsite') return 'Preview Site (WIP) ↗';
   if (k === 'looker')     return 'Open Looker Studio Dashboard ↗';
+  if (k === 'doc')        return 'Evaluation Doc ↗';
   if (k === 'wattpad')    return 'Wattpad Catalog ↗';
   if (k === 'hermit')     return 'Read on Hermit ↗';
   if (k === 'magnolia')   return "Magnolia's on Wattpad ↗";
